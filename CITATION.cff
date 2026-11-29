@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this software or its data, please cite it as below."
+type: software
+title: "incremental-abac-qsc: code, data and supplementary materials for incremental ABAC policy mining with QSC"
+abstract: >-
+  Source code, configuration, benchmark policies, request streams and
+  supplementary materials of the paper "Incremental Attribute-Based Access
+  Control Policy Mining from Access Logs via Local Biclique Updates and
+  Multi-Criteria Candidate Triage". The repository is a snapshot of the
+  research code used for the paper (QSC flow, comparator flows S0 and M0,
+  and the K-LOG and You-style baselines).
+authors:
+  - given-names: Duc-Hieu
+    family-names: Nguyen
+  - given-names: Van Phuc
+    family-names: Nguyen
+  - given-names: Phuong Nhung
+    family-names: Vo
+  - given-names: Van Hiep
+    family-names: Phan
+version: 1.0.0
+license: MIT
+repository-code: "https://github.com/Hi3PHan/incremental-abac-qsc"
+keywords:
+  - attribute-based access control
+  - ABAC
+  - policy mining
+  - incremental mining
+  - biclique
+  - multi-criteria decision making
