@@ -1,0 +1,63 @@
+{
+  "purpose": "Per-batch review budget sensitivity, locked before any cell runs; all other flow-noise-stress behavior unchanged.",
+  "question": "How do recovery, feedback and review precision, and the QSC - M0 gaps, change with K?",
+  "matrix": "{M0, QSC} x k {5, 20} x 3 domains x seeds 31138-31149 x 3 strategies x clean = 432; paired with stored clean K=10 cells in flow-noise-stress-20261102/stress_index.json.",
+  "spec_keys": [
+    "kind",
+    "dataset",
+    "seed",
+    "strategy",
+    "method",
+    "scenario",
+    "k"
+  ],
+  "cell_keys": [
+    "dataset",
+    "seed",
+    "strategy",
+    "method",
+    "scenario",
+    "k"
+  ],
+  "methods": [
+    "M0",
+    "QSC"
+  ],
+  "k": [
+    5,
+    20
+  ],
+  "reference_k": 10,
+  "scenario": "clean",
+  "seeds_paired": [
+    31138,
+    31139,
+    31140,
+    31141,
+    31142,
+    31143,
+    31144,
+    31145,
+    31146,
+    31147,
+    31148,
+    31149
+  ],
+  "domains": [
+    "university",
+    "workforce",
+    "edocument"
+  ],
+  "strategies": [
+    "tail",
+    "diverse",
+    "random"
+  ],
+  "cells": 432,
+  "preflight": "Seed 31119 diverse, QSC, all three domains, K=5 and K=20 (6 cells): request hash equals the stored AHP preflight; final_false == 0 == max_false; actual review_order length per batch <= K, cross-checked against review_sequence and total actual_feedback.",
+  "primary": "K minus 10 per dataset and method for full_recovery, permission_recovery, actual_feedback, review_precision, final_false; QSC minus M0 at K=5,10,20.",
+  "statistics": "Mean of 3 strategies within seed then mean of 12 seeds; paired bootstrap 10000 by seed, RNG 42; exploratory intervals, no multiplicity correction. Recovery and precision differences in percentage points; feedback and final_false in counts.",
+  "stopping": "All 432 matrix cells once; nothing added after outcomes. This task runs only the 6-cell preflight.",
+  "default_changed": false,
+  "engine_guards": "The frozen engine rejects review_top_k != 10 in three literal checks (IncrementalExperiment config validation, qreview_selection.choose_q feedback index, stress_audit nominal slot count). worker.py patches these three checks to the cell's K at run time; vendor/ is unchanged. Added 18 Nov 2026 after the first preflight failed on the config check before any batch ran; no outcome had been observed."
+}

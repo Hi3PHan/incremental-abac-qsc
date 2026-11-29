@@ -1,0 +1,133 @@
+datasets:
+  # ──────────────────────────────────────────────────────────────────────────
+  # Existing CSV-based datasets (Phase 1)
+  # ──────────────────────────────────────────────────────────────────────────
+  mNCat:
+    log:            datasets/mNCat/access_log.csv
+    subject_attrs:  datasets/mNCat/subject_attributes.csv
+    resource_attrs: datasets/mNCat/resource_attributes.csv
+    decision_col:   Decision
+    permit_value:   Permit
+    subject_col:    Subject_ID
+    resource_col:   Resource_ID
+    action_col:     Action
+
+  large_bank:
+    log:            datasets/large_bank/access_log.csv
+    subject_attrs:  null
+    resource_attrs: null
+    decision_col:   Outcome
+    permit_value:   Allow
+    subject_col:    User
+    resource_col:   Resource
+    action_col:     Operation
+
+  edocs:
+    log:            datasets/edocs/access_log.csv
+    subject_attrs:  null
+    resource_attrs: null
+    decision_col:   Outcome
+    permit_value:   Allow
+    subject_col:    UserID
+    resource_col:   Resource
+    action_col:     Action
+
+  # ──────────────────────────────────────────────────────────────────────────
+  # ABAC-Lab .abac datasets (Phase 2)
+  # Log is synthesized on-the-fly from ground-truth rules.
+  # subject_col / resource_col / decision_col are fixed by the synthesizer.
+  # ──────────────────────────────────────────────────────────────────────────
+  healthcare:
+    abac_file:   datasets/abac-datasets/healthcare.abac
+    sample_rate: 1.0    # small dataset — enumerate all user×resource pairs
+    neg_ratio:   2.0    # L- entries = 2 × |L+|
+    # pipeline schema (fixed by synthesizer, do not change)
+    subject_col:  uid
+    resource_col: rid
+    decision_col: Decision
+    permit_value: Permit
+    action_col:   action
+
+  university:
+    abac_file:   datasets/abac-datasets/university.abac
+    sample_rate: 1.0
+    neg_ratio:   2.0
+    subject_col:  uid
+    resource_col: rid
+    decision_col: Decision
+    permit_value: Permit
+    action_col:   action
+
+  project_management:
+    abac_file:   datasets/abac-datasets/project-management.abac
+    sample_rate: 1.0
+    neg_ratio:   2.0
+    subject_col:  uid
+    resource_col: rid
+    decision_col: Decision
+    permit_value: Permit
+    action_col:   action
+
+  workforce:
+    abac_file:   datasets/abac-datasets/workforce.abac
+    sample_rate: 0.2    # ~300×200 = 60k pairs; sample 20%
+    neg_ratio:   2.0
+    subject_col:  uid
+    resource_col: rid
+    decision_col: Decision
+    permit_value: Permit
+    action_col:   action
+
+  edocument:
+    abac_file:   datasets/abac-datasets/edocument.abac
+    sample_rate: 0.1    # large dataset; sample 10%
+    neg_ratio:   2.0
+    subject_col:  uid
+    resource_col: rid
+    decision_col: Decision
+    permit_value: Permit
+    action_col:   action
+
+  # Synthetic dataset with NUMERIC relational constraints (clearance_level >= sensitivity_level)
+  # Created to validate Step D.5 geq/leq operator discovery.
+  eHospital_numeric:
+    abac_file:   datasets/abac-datasets/eHospital_numeric.abac
+    sample_rate: 1.0
+    neg_ratio:   2.0
+    subject_col:  uid
+    resource_col: rid
+    decision_col: Decision
+    permit_value: Permit
+    action_col:   action
+
+# ──────────────────────────────────────────────────────────────────────────────
+# BGP algorithm parameters
+# ──────────────────────────────────────────────────────────────────────────────
+bgp:
+  s: 2            # min number of bicliques in a BGP group
+  l: 2            # min total attribute-value pairs in pattern (p_u + p_r)
+  min_support: 2  # min |users| per biclique (prune trivial singletons)
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Reliability filter parameters
+# ──────────────────────────────────────────────────────────────────────────────
+reliability:
+  K: 0.5          # minimum reliability threshold
+  N_min: 5        # min support for a refinement to be "significant"
+  alpha: 1        # Laplace smoothing numerator addend
+  beta: 1         # Laplace smoothing denominator addend
+  max_refinement_depth: 1   # 1 = add one attr-value at a time (fast)
+
+output:
+  base_dir: outputs/bgp
+
+# ──────────────────────────────────────────────────────────────────────────────
+# Relational Constraint Discovery (Step D.5)
+# Discovers cross-attribute constraints (u.X op r.Y) from permit pairs.
+# Only active for .abac datasets (which have raw frozenset-valued attributes).
+# ──────────────────────────────────────────────────────────────────────────────
+constraint_discovery:
+  enabled: true
+  min_support: 0.5   # constraint must hold for >= 50% of permit pairs in a biclique
+                     # (lower than 1.0 to handle bicliques mixing multiple rule types)
+  top_k: 5           # max constraints to keep per biclique

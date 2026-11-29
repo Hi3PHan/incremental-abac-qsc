@@ -1,0 +1,31 @@
+{
+  "cohort": "development_pilot_same_population_as_graph_v4_not_confirmation",
+  "backends": ["dtrm", "dtrm_shared3", "dtrm_shared3_schema"],
+  "tracks": ["full_acl", "new_subject", "new_resource", "both_new", "edge_unseen"],
+  "dynamic_arms": ["incremental", "recompute"],
+  "seeds": [101],
+  "entity_fraction": 0.2,
+  "edge_fraction": 0.05,
+  "max_path_length": 3,
+  "constraint_total_length": 6,
+  "shared_body_atoms": 3,
+  "max_candidates": 20000,
+  "postprocessing_search_budget": 200000,
+  "criterion": "gini",
+  "tie_tolerance": 1e-12,
+  "resources": {"timeout_seconds_per_job": 120, "memory_gib": 16, "threads": 1, "simultaneous_timed_jobs": 1},
+  "log_track": "excluded; UNKNOWN semantics unchanged; later separate labelled-acquisition pilot",
+  "ranking": "EWM-AHP excluded",
+  "schema_gate": "all reference shared columns identical; every removed nonempty metadata column is exactly an AND of available unary guards within its type partition",
+  "retention": {
+    "full_acl_fp_fn": 0,
+    "no_worse_fp_or_fn_on_all_comparable_static_tracks": true,
+    "no_missing_static_track": true,
+    "incremental_equals_recompute": true,
+    "no_dynamic_failure": true,
+    "measured_gain_required": "at least one static FP/FN improvement, or schema candidate/source invalidation reduction >=20% without quality loss",
+    "runtime_gain": "individual paired times only; no stability claim from one seed/population",
+    "wsc": "ORAL2_SHARED3 comparisons only within shared arms at equal coverage; do not rank cross-language WSC",
+    "promotion": "remain experimental unless every retention gate passes; no 70-source expansion in this run"
+  }
+}

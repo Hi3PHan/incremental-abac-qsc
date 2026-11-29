@@ -1,0 +1,18 @@
+{
+  "purpose": "Extended sensitivity of M0 and QSC to the triage and candidate weights (advisor comment 5, 14 Nov 2026). The earlier study tried one alternative (equal weights); this grid varies the weights systematically and pairs every cell with the stored AHP cell of flow-noise-stress on the identical request stream.",
+  "configs": "27, defined in configs.py: one-at-a-time x0.5 and x2 on each candidate weight (10) and triage weight (6) with renormalization; one dominant criterion at 0.6 with the rest equal (5 candidate + 3 triage); EWM in both stages; CRITIC-AHP (lambda 0.5) in both stages; prior weights rounded to Saaty's 1-9 scale (candidate CR 0.0044; triage rounds to all ones). The stage not named by a configuration keeps its AHP weights. Thresholds, warm-up and everything else are unchanged.",
+  "saaty_note": "The Saaty-rounded matrices are the authors' prior weights expressed on the 1-9 scale, not judgements elicited from experts.",
+  "seeds": [31138,31139,31140,31141,31142,31143,31144,31145,31146,31147,31148,31149],
+  "seed_note": "Seeds reused on purpose for pairing with the stored AHP and equal-weight cells. None of the 27 configurations has been run on any seed before this lock.",
+  "domains": ["university","workforce","edocument"],
+  "strategies": ["tail","diverse","random"],
+  "methods": ["M0","QSC"],
+  "scenario": "clean",
+  "cells": 5832,
+  "preflight": "Seed 31119 diverse, three domains x M0/QSC x 27 configurations: config differs from the stored AHP preflight config only in the weighting fields named by the configuration; same request hash; zero invalid permissions.",
+  "primary": "Configuration minus AHP for each method and domain: CTR (full_recovery), PR (permission_recovery), actual queries, QAR (review_precision). Secondary: whether QSC minus M0 keeps its sign under every configuration.",
+  "statistics": "Mean of 3 strategies in seed then mean of 12 seeds; paired bootstrap 10000 by seed, RNG 42. 27 configurations x 3 domains x 2 methods x 4 metrics are compared, so individual CIs that exclude 0 are reported as descriptive, not as confirmed effects.",
+  "reading_rule": "A weight effect is named only when the 95% CI excludes 0, and multiplicity is stated. 'Insensitive' is written only as 'no difference detected' with the CI.",
+  "stopping": "All 5832 cells once; no configuration added or removed after outcomes.",
+  "default_changed": false
+}

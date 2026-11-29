@@ -1,0 +1,17 @@
+{
+  "purpose": "Sensitivity of M0 and QSC to the author-set AHP weights: replace both AHP pairwise matrices (triage 3x3, candidate 5x5) by all-ones matrices, i.e. equal weights, and pair with the stored AHP cells of flow-noise-stress on identical tapes.",
+  "arms": "M0-EQ and QSC-EQ = M0 and QSC profiles with triage.ahp_pairwise_matrix and candidate.ahp_pairwise_matrix set to all-ones (weights 1/3 and 1/5, CR = 0). Nothing else changes; thresholds (weighted_score_threshold 0.5) are kept.",
+  "seeds": [31138,31139,31140,31141,31142,31143,31144,31145,31146,31147,31148,31149],
+  "seed_note": "Seeds reused on purpose for pairing with the AHP cells. EQ outcomes have not been seen; EQ has no tunable parameter.",
+  "domains": ["university","workforce","edocument"],
+  "strategies": ["tail","diverse","random"],
+  "methods": ["M0","QSC"],
+  "scenario": "clean",
+  "cells": 216,
+  "preflight": "Seed 31119 diverse, three domains x M0/QSC: config differs from the stored AHP preflight config only in the two pairwise matrices; same request hash; zero invalid permissions; feedback readback passes; QSC also passes stress_audit.",
+  "primary": "EQ-AHP for each method: Full, Permission, actual feedback, review precision, RMST H3. Secondary: QSC-M0 under EQ, compared with QSC-M0 under AHP.",
+  "statistics": "Mean 3 strategies in seed then mean 12 seeds; paired bootstrap 10000 by seed, RNG42.",
+  "reading_rule": "A weight effect is claimed only when the 95% CI excludes 0. 'Insensitive' is written only as 'no difference detected' with the CI.",
+  "stopping": "All 216 cells once; no other weighting tried after outcomes.",
+  "default_changed": false
+}

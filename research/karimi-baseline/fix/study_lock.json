@@ -1,0 +1,46 @@
+{
+  "source": {
+    "own": {
+      "worker.py": "5b30ddd5f461610d0df798b7038560060e3407a608ac298365ca32aa3db310bc",
+      "klog_whole.py": "97f36350b0de701540f2acae20b1f569b522a0d8ce04c8d8cfb4b346686b2f76",
+      "run_fix.py": "1dfe7b1bf69f31ce64a35427b6e1a3850ad69817305367b1e0d01277104df806",
+      "design.json": "f3faf9858cd50eacde61a0ec6e52db2bf7c97c84d36e25e486b4a9e82bb94640"
+    },
+    "reused": {
+      "research/karimi-baseline/klog.py": "5da28ee411655711bfa1f979feb4c8a4718daf0d54b06e34915005f6ff791f64",
+      "research/flow-noise-stress/worker.py": "3552c48e79f8ebbb13187f4e7e52a6106d7a6d778aa67b033902cb12f77ee27f",
+      "research/flow-end-to-end/semantics.py": "c6a3d7b88c4af1ad065c3351c999a92c528ef80268cdd23e784451686a9c19e4",
+      "research/qsc-feedback-stress/feedback.py": "a3d44dc025c0e84f872b1c130a8ba0659af7c486b683534857f4b58acbb52b77",
+      "research/qsc-feedback-stress/stress_review.py": "918b25d92e698159b28587e565fa108012ee5ba06d52247fbd3e40049dc90ddf",
+      "research/qsc-feedback-stress/stress_audit.py": "ffc9ae6627d97f86a838f2dfd3f56701b9a906f9dca97da827d6a51d003138d5"
+    },
+    "stored": {
+      "/home/hi3phan/Data/NCKH/reviews/qsc-integration-20261102/release_files.json": "ff08295a56573a5cb2c0c97e5d083118cdb90c32d3ba40b5f7541cf1453a042f",
+      "/home/hi3phan/Data/NCKH/reviews/flow-noise-stress-20261102/study_lock.json": "323e96c83230cca4160dd4b65e739df0284974ff3d310734dcca98b0682e0b17",
+      "/home/hi3phan/Data/NCKH/reviews/flow-noise-stress-20261102/stress_index.json": "67f1c5feb95d59fff50fd28f1a8a687d0a516ac82706936c6edb9da8aa786645",
+      "/home/hi3phan/Data/NCKH/reviews/static-topk-baseline-20261103/baseline_index.json": "17d2e9b86b3b9cdefec9435554deee1eadda619f293fd654377452f6552623c9"
+    }
+  },
+  "design_version": "3.0.0",
+  "phases": {
+    "full": {
+      "seeds": [
+        31138,
+        31139,
+        31140,
+        31141,
+        31142,
+        31143,
+        31144,
+        31145,
+        31146,
+        31147,
+        31148,
+        31149
+      ],
+      "cells": 216
+    }
+  },
+  "locked_at_utc": "2026-11-27T09:01:16.758846+00:00",
+  "outcomes_of_fix_seen": false
+}

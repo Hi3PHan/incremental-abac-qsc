@@ -1,0 +1,132 @@
+version: 1
+date: '2026-10-04'
+status: design_only_not_implemented
+runner_compatible: false
+baseline_commit: effeb16
+design_document: docs/GRAPH_CQ_RESEARCH_PLAN_2026-10-04.md
+warning: Planning specification; not executable by an existing experiment runner.
+recommended_order: [semantics_and_baselines, typed_cq, amie_candidate_adapter, inductive_review_pilot, incremental_confirmation, optional_gpar_or_hybrid]
+sources:
+  rebac_2017: https://www3.cs.stonybrook.edu/~stoller/rebac-mining.html
+  dtrm_2020: https://www3.cs.stonybrook.edu/~stoller/papers/sacmat2020.pdf
+  amie3_paper: https://luisgalarraga.de/docs/amie3.pdf
+  amie3_code: https://github.com/dig-team/amie/tree/v3.0
+  gpar_2015: https://www.vldb.org/pvldb/vol8/p1502-wu.pdf
+  gpar_extension_2020: https://doi.org/10.1016/j.eswa.2019.112897
+grammar:
+  name: typed_positive_connected_cq
+  head: permit(subject, resource, action)
+  amie_head_encoding: one_binary_predicate_per_action
+  graph_matching: homomorphism
+  body_bounds_pilot: [3, 4]
+  split_and_review_body_bound: 3
+  max_variables: body_bound_plus_one
+  head_variables_bound_in_body: true
+  same_variable_requires_same_node: true
+  different_variables_may_alias: true
+  amie_comparison_fragment: closed_rules_counting_head
+  type_guards: schema_checked_separate_annotations
+  root_and_instance_constants: disabled_in_primary_inductive_track
+  excluded_initially: [negation, inequality, counting, universal_set_conditions, numerical_comparisons]
+  denied_body_relations: [all_authorization_predicates, test_labels, future_feedback]
+label_semantics:
+  complete_acl: complement_is_deny_only_in_declared_complete_request_domain
+  incomplete_logs: confirmed_permit_and_deny_only
+  unseen_permissions: UNKNOWN
+  no_negative_labels: proposals_require_review_and_negative_evidence_absent_status
+  no_positive_support: report_insufficient_positive_evidence
+  pca_scores_are_authorization_labels: false
+amie_profiles:
+  native: pinned_v3_with_original_assumptions_and_independent_policy_evaluation
+  candidate: project_extension_audit_all_pca_dependent_output_and_refinement_decisions
+  candidate_recall_oracle: bounded_exhaustive_enumerator_on_tiny_graphs
+  max_depth_counts_head: verify_against_pinned_executable
+search:
+  refinements: [add_edge_with_new_variable, connect_existing_variables]
+  pruning: [schema_type_incompatibility, canonical_duplicate, insufficient_positive_support]
+  deny_hit: reject_as_proposal_but_keep_valid_specialization_search
+  selector: positive_gain_per_rule_cost_with_fixed_tie_break
+  exact_global_policy_optimum_claim: false
+pilot:
+  synthetic_families: [chain, reverse_chain, shared_witness, diamond, cycle, multiple_witness]
+  synthetic_populations: 3
+  backends: [iyer_path_existing, dtrm_existing, typed_cq, amie3_cq_candidate]
+  oral_ids:
+    - rebac_oral_full_healthcare_5_0
+    - rebac_oral_full_university_5_0
+    - rebac_oral_full_project-management_5_0
+    - rebac_oral_full_eWorkforce_5_0
+    - rebac_iyer_comparison_eWorkforce_10_0
+  split_seeds: [101, 307, 809]
+  split_tracks: [request_heldout, entity_heldout, edge_arrival]
+  review_backends: [dtrm_existing, typed_cq, amie3_cq_candidate]
+  review_rankings: [observed_coverage, ewm_ahp]
+  review_scenarios: [grant, revoke, mixed]
+  bootstrap_request_labels_per_batch: [0, 20]
+  review_seeds: [101]
+  planned_jobs:
+    synthetic: 144
+    oral_static: 20
+    split_generalization: 180
+    limited_review: 180
+    total: 524
+  excluded_from_count: [unit_semantic_oracles, native_algorithm_audits, confirmation_and_scaling]
+splits:
+  ratios: {train: 0.70, validation: 0.15, test: 0.15}
+  entity_id_partition_consistent_across_roles: true
+  entity_train_graph: remove_heldout_root_nodes_and_incident_edges
+  shared_intermediate_context: allowed_but_disclosed
+  stronger_group_disjoint: only_when_sufficient_public_groups_exist
+  entity_strata: [seen_seen_heldout_requests, new_subject_seen_resource, seen_subject_new_resource, both_new]
+  test_model: frozen_no_candidate_generation_or_refitting
+  edge_labels: recompute_from_reference_policy_on_each_graph_snapshot_in_benchmark_only
+  confirmation_population_rule: audit_prior_usage_not_automatically_population_greater_than_zero
+confirmation:
+  sampling_seeds: [101, 307, 809, 2027, 4093, 6151, 8209, 12289, 16381, 24593]
+  source_populations: 5
+  stochastic_algorithm_seeds: 3
+  completeness: [0.6, 0.7, 0.8, 0.9, 1.0]
+  confirmed_negative_fractions: [0, 0.01, 0.05]
+  label_noise_fractions: [0.01, 0.05]
+  design: one_factor_at_a_time_then_freeze_before_confirmation
+  job_count: not_yet_frozen_requires_resource_pilot
+dynamic:
+  batches: 8
+  change_batches: [3, 5, 7]
+  requests_per_batch: 1000
+  top_k: 10
+  ttl: 2
+  edge_fraction: 0.05
+  ranker_lambda: 0.5
+  ahp_consistency_ratio_max: 0.1
+  review_units: [request_label_queries, proposal_reviews, delta_permissions_checked]
+  update_correctness: per_batch_permission_set_equals_recompute
+  new_edge_requires_new_pattern_discovery_check: true
+  deleted_witness_requires_remaining_witness_check: true
+resources:
+  simultaneous_timed_jobs: 1
+  threads_per_job: 1
+  memory_gib: 16
+  pilot_timeout_seconds: 1800
+  scaling_timeout_seconds: 3600
+  integrated_cq_max_candidates: 50000
+  integrated_cq_max_intermediate_bindings: 2000000
+  unexposed_native_counters: report_unavailable_never_zero
+  budget_exhaustion: explicit_status_no_complete_search_claim
+scaling:
+  node_counts: [100, 300, 1000, 3000, 10000]
+  mean_degrees: [2, 4, 8]
+  relation_types: [3, 6, 12]
+  body_bounds: [2, 3, 4, 5]
+  cycle_creating_edge_fractions: [0, 0.05, 0.20]
+  design: vary_one_axis_with_other_generator_parameters_frozen
+acceptance:
+  semantics: exact_agreement_on_declared_finite_oracle_suite
+  incremental: per_batch_permission_fingerprint_agreement
+  complete_acl_exact_recovery: fp_zero_and_fn_zero
+  review_mean_batch_f1_noninferiority_margin: 0.005
+  review_reduction: paired_ci_upper_bound_below_zero_in_same_budget_and_unit
+  zero_reviews_in_both_arms: not_an_improvement
+  statistics: paired_bootstrap_95_population_then_seed
+  wsc: same_grammar_or_lossless_checked_common_translation
+  publish: all_failures_timeouts_insufficient_supervision_and_representation_limits

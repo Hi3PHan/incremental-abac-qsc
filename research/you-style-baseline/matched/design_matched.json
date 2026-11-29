@@ -1,0 +1,260 @@
+{
+  "purpose": "Locked You-style graph-feature online decision baseline; no tuning on these 108 streams.",
+  "paper": "https://doi.org/10.1007/s11280-022-01076-5",
+  "domains": [
+    "university",
+    "workforce",
+    "edocument"
+  ],
+  "seeds": [
+    31138,
+    31139,
+    31140,
+    31141,
+    31142,
+    31143,
+    31144,
+    31145,
+    31146,
+    31147,
+    31148,
+    31149
+  ],
+  "strategies": [
+    "tail",
+    "diverse",
+    "random"
+  ],
+  "streams": 108,
+  "flows": [
+    "RF",
+    "SGD",
+    "S0",
+    "M0",
+    "QSC"
+  ],
+  "stream": {
+    "total_batches": 8,
+    "requests_per_batch": 120,
+    "holdout_count": 2,
+    "holdout_seed_offset": 50000
+  },
+  "warmup": {
+    "requests": 120,
+    "seed_offset": 70000,
+    "rng": "numpy.default_rng",
+    "replacement": true,
+    "order": "sorted subject, object, action Cartesian product",
+    "labels": "P0 only"
+  },
+  "graph": {
+    "directed": false,
+    "edges": "entity to each atomic non-ID attribute value; attribute nodes keyed by (attribute name, typed value), shared across subject/object sides",
+    "excluded_attributes": [
+      "uid",
+      "rid",
+      "id"
+    ],
+    "pagerank": {
+      "alpha": 0.85,
+      "max_iter": 1000,
+      "tol": 1e-8,
+      "weight": null
+    },
+    "community": {
+      "preferred": "louvain_communities",
+      "fallback": "greedy_modularity_communities only if Louvain unavailable",
+      "seed": 0,
+      "resolution": 1,
+      "threshold": 1e-7,
+      "weight": null
+    },
+    "features": [
+      "subject PageRank",
+      "object PageRank",
+      "subject degree",
+      "object degree",
+      "common attribute-value neighbours",
+      "degree product",
+      "community equality"
+    ]
+  },
+  "encoding": {
+    "categorical": "side-specific one/multi-hot atomic attribute values; one-hot operation; missing/empty attributes contribute no token",
+    "topological_scaling": "divide each of seven columns by its maximum over all catalog subject/object pairs (zero maxima replaced by 1)",
+    "dtype": "float64 sparse CSR",
+    "fit_on": "catalog only, no label or observed-request-dependent preprocessing"
+  },
+  "RF": {
+    "bootstrap": true,
+    "ccp_alpha": 0,
+    "class_weight": "balanced",
+    "criterion": "gini",
+    "max_depth": null,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0,
+    "monotonic_cst": null,
+    "n_estimators": 200,
+    "n_jobs": 1,
+    "oob_score": false,
+    "random_state": 0,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "SGD": {
+    "alpha": 0.0001,
+    "average": false,
+    "class_weight": null,
+    "early_stopping": false,
+    "epsilon": 0.1,
+    "eta0": 0,
+    "fit_intercept": true,
+    "l1_ratio": 0.15,
+    "learning_rate": "optimal",
+    "loss": "log_loss",
+    "max_iter": 1000,
+    "n_iter_no_change": 5,
+    "n_jobs": null,
+    "penalty": "l2",
+    "power_t": 0.5,
+    "random_state": 0,
+    "shuffle": true,
+    "tol": 0.001,
+    "validation_fraction": 0.1,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "online": {
+    "predict_then_reveal": true,
+    "RF_update": "fresh fit on all labels so far, including after batch 7",
+    "SGD_update": "one partial_fit per warmup/batch; classes=[0,1]; sample weight n/(number of present classes * class count) within that update",
+    "single_class": "RF native one-class fit; SGD still partial_fit but predict the sole cumulative class until both observed",
+    "labels_per_classifier": 1080,
+    "threshold": "classifier.predict default (no calibration)"
+  },
+  "evaluation": {
+    "positive": "permit",
+    "aggregate_start_batch": 2,
+    "aggregate": "pool 720 requests of batches 2..7 per stream",
+    "zero_division": 0,
+    "delta": "union of the two QSC evaluation-reference target delta sets",
+    "final_truth_batch": 7,
+    "flow_final_policy": "final_policy.json, checked against snapshot[7]",
+    "cost": "classifier label count or stored actual_feedback reviewer-query count; distinct units"
+  },
+  "statistics": {
+    "strategy_aggregation": "mean of three strategies within seed",
+    "seed_aggregation": "mean of twelve seeds",
+    "bootstrap_samples": 10000,
+    "rng_seed": 42,
+    "confidence": 0.95,
+    "paired_reference": "QSC",
+    "multiplicity": "descriptive unadjusted intervals for every metric; no confirmatory claim"
+  },
+  "execution": {
+    "max_processes": 12,
+    "grid_chunk_size": 16384,
+    "threads": 1,
+    "python_flags": [
+      "-P",
+      "-s",
+      "-B"
+    ],
+    "PYTHONHASHSEED": "0",
+    "versions": {
+      "networkx": "3.4.2",
+      "sklearn": "1.6.1",
+      "numpy": "2.2.6",
+      "scipy": "1.15.3"
+    }
+  },
+  "stopping": "All 108 streams once; both classifiers and three stored flows; hard fail on any stream, request, truth, logged-decision, or lock mismatch.",
+  "matched": {
+    "purpose": "Supervision-matched post-warm-up variant; inherited top-level settings remain unchanged. This block overrides flows, online updates, costs and stopping for this variant.",
+    "flows": [
+      "RF-random",
+      "RF-uncertainty",
+      "SGD-random",
+      "SGD-uncertainty",
+      "QSC"
+    ],
+    "reference": {
+      "flow": "RF-full",
+      "stored_flow": "RF",
+      "directory": "output",
+      "rerun": false
+    },
+    "budget": {
+      "source": "QSC clean cell operational_trace.json.gz review_order lengths",
+      "batch_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "minimum": 0,
+      "maximum": 120,
+      "total_check": "sum(m_t) == summary.metrics.actual_feedback"
+    },
+    "selection": {
+      "random": "numpy.random.default_rng(seed+80000+t).choice(120,size=m_t,replace=False); identical random indices for RF and SGD",
+      "uncertainty": "permit predict_proba column for class 1; stable ascending abs(p-0.5), ties by request order",
+      "RF_one_class": "constant permit probability 1 or 0; log and count batches",
+      "SGD_one_class": "random selection fallback until cumulative warm-up and revealed classes are {0,1}; log fallback"
+    },
+    "online": {
+      "predict_then_reveal": true,
+      "predictions": "all 120 per batch; inherited sole-class SGD predictions",
+      "RF_update": "fresh RandomForestClassifier(**design['RF']) fit on warm-up plus all revealed rows after every batch, including batch 7 and m_t=0",
+      "SGD_update": "one partial_fit on selected rows only, classes=[0,1], compute_sample_weight('balanced', y_sel); skip and log m_t=0",
+      "unselected": "labels remain unrevealed to training",
+      "batch_log": [
+        "m_t",
+        "selected_indices",
+        "fallback",
+        "permit_labels",
+        "deny_labels",
+        "labels_after",
+        "sgd_partial_fit_skipped",
+        "rf_one_class"
+      ]
+    },
+    "cost": {
+      "warmup": 120,
+      "warmup_labels": "P0, automatic, unmatched",
+      "labels_used": "120 + sum(m_t) per matched classifier",
+      "reviewer_queries": "sum(m_t) == actual_feedback for QSC",
+      "report": "report classifier labels and QSC reviewer queries explicitly; matching counts does not equate human effort"
+    },
+    "evaluation": "inherit pooled batches 2..7, all eight per-batch metrics, final full grid after update 7; union of stored nonempty reference deltas, final truth ground_truth_rules(7), stored QSC final_policy",
+    "statistics": "inherit strategy-within-seed means, twelve paired seeds, 10000 bootstrap resamples with RNG 42",
+    "provenance": {
+      "base_readme_bytes": 9502,
+      "base_readme_sha256": "3e536599107a6cbb9f56e298f2776a988bc1216749b2ba245d067f2203581fdc",
+      "README_verification": "verify locked original prefix and exactly one appended Supervision-matched variant section; matched lock hashes full current README"
+    },
+    "execution": {
+      "output": "output_matched",
+      "max_workers": 12,
+      "threads": 1,
+      "python_flags": [
+        "-P",
+        "-s",
+        "-B"
+      ],
+      "relock": false,
+      "lock_before_stream_work": true,
+      "phase_A": "code and py_compile only; no study execution or output directory creation"
+    },
+    "stopping": "108 streams once, four matched arms plus stored QSC; RF-full reference only. Hard fail on any source, lock, artifact, stream, budget or decision mismatch."
+  }
+}

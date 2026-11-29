@@ -1,0 +1,2390 @@
+{
+  "generator": "datasets/request_streams/build_streams.py",
+  "engine": "vendor/qsc_v1",
+  "runtime_bundle_sha256": "43d5343c387b344e505a04cadbded1946efb42dc9bfc61558a287bf7e6f20157",
+  "catalogues_sha256": {
+    "university": "b4ecf2a1285f892153f6464e96b302b93027e90e12bc9522a59641d048671736",
+    "workforce": "d033ca2c8a4046abf6d04669b22bfc88dc1592ab1c1d340fda199261477a0bfe",
+    "edocument": "075e2a6709099ee935a60e7d8329c485e2bdaff605e08903725fbc60378a73fd"
+  },
+  "batch_rule": "batch = index // 120; 8 batches of 120 requests",
+  "request_sha256_definition": "src/incremental/replay.py tape_hash(tape) = sha256 of the decompressed file bytes, json.dumps(tape, sort_keys=True, separators=(\",\", \":\"))",
+  "streams": [
+    {
+      "domain": "university",
+      "seed": 31138,
+      "strategy": "tail",
+      "file": "university/university_31138_tail.json.gz",
+      "requests": 960,
+      "request_sha256": "55e8149a142ca29ffc2a26d822532b2630ab06e45dbf3f1278f1e70ada9bc3b1",
+      "gzip_sha256": "6d5e765857b4ee8bf84f9cf699ca9adb374ca4ac59b8a22efa797959c577c0ac",
+      "holdout_seed": 81138,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "8",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "10",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "university",
+      "seed": 31138,
+      "strategy": "diverse",
+      "file": "university/university_31138_diverse.json.gz",
+      "requests": 960,
+      "request_sha256": "c9fb56e9ac64985178b1783b6e8b06ba6a185cb688b7597f10526f532da3413f",
+      "gzip_sha256": "b18f108fc7021c77aa32b4f4098543d534046ef626768bdd71c6731ce5356d0a",
+      "holdout_seed": 81138,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "4",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "10",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "university",
+      "seed": 31138,
+      "strategy": "random",
+      "file": "university/university_31138_random.json.gz",
+      "requests": 960,
+      "request_sha256": "fc63942b129721a82afa3a8e5f24be94b0eaea03fefafa0cb1aebd256329cdb4",
+      "gzip_sha256": "7436e44c969652c9bd07cbbea8c7844b71c561e3950a488754e4090e74e5b469",
+      "holdout_seed": 81138,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "8",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "4",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "university",
+      "seed": 31139,
+      "strategy": "tail",
+      "file": "university/university_31139_tail.json.gz",
+      "requests": 960,
+      "request_sha256": "55c754f1bca3d9b94c9ce5d75cbe28b832c42295eeb0b23759dcd1dfa2368459",
+      "gzip_sha256": "ec3d7bf61319ec313d6cbd13970bcfa6aa06b781ff2d89b9ba16372396f1531e",
+      "holdout_seed": 81139,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "8",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "10",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "university",
+      "seed": 31139,
+      "strategy": "diverse",
+      "file": "university/university_31139_diverse.json.gz",
+      "requests": 960,
+      "request_sha256": "63c53dcca3b1ef452f6dda5f7d8e18776f9cac2968b868f4abb003694acc6fbe",
+      "gzip_sha256": "779f04a326154377509c17466255a17711237574c1b023d22ee628c06294df82",
+      "holdout_seed": 81139,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "4",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "10",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "university",
+      "seed": 31139,
+      "strategy": "random",
+      "file": "university/university_31139_random.json.gz",
+      "requests": 960,
+      "request_sha256": "0a461250e32483a9602b9ef96ceec6e6b056df0121b2ec9bdb569fe36fd71f55",
+      "gzip_sha256": "73aef5ad82752950901b55ee3e668c87de2ac8f138aa4f0def4c6d057c06da30",
+      "holdout_seed": 81139,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "10",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "8",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "university",
+      "seed": 31140,
+      "strategy": "tail",
+      "file": "university/university_31140_tail.json.gz",
+      "requests": 960,
+      "request_sha256": "d7de378ee7d678ffe3a98fc4b979c7ff2b4365360af77ef38e6a5f1a57011341",
+      "gzip_sha256": "4df8c068c3c81ee24f6a35f41f5162435b46e06f9f4988ba7e497e66f86c5901",
+      "holdout_seed": 81140,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "8",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "10",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "university",
+      "seed": 31140,
+      "strategy": "diverse",
+      "file": "university/university_31140_diverse.json.gz",
+      "requests": 960,
+      "request_sha256": "50a64e97551a45b44f1872d273ec76746fa69045262541f99bc56443d4e7a689",
+      "gzip_sha256": "e2fb4ec32061713e187955f6282c98a058e7988ce9bc2f9883450371372f4ba5",
+      "holdout_seed": 81140,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "4",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "10",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "university",
+      "seed": 31140,
+      "strategy": "random",
+      "file": "university/university_31140_random.json.gz",
+      "requests": 960,
+      "request_sha256": "50a64e97551a45b44f1872d273ec76746fa69045262541f99bc56443d4e7a689",
+      "gzip_sha256": "e2fb4ec32061713e187955f6282c98a058e7988ce9bc2f9883450371372f4ba5",
+      "holdout_seed": 81140,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "4",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "10",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "university",
+      "seed": 31141,
+      "strategy": "tail",
+      "file": "university/university_31141_tail.json.gz",
+      "requests": 960,
+      "request_sha256": "64c9a630194c61e3ace439b4871604fe3e51a08bd564a9c1d25b0d47e4b90a2c",
+      "gzip_sha256": "e74d2418c1dddc2b697ee8c01a13f109ed49865f377ae59708cbd6b107cefcb2",
+      "holdout_seed": 81141,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "8",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "10",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "university",
+      "seed": 31141,
+      "strategy": "diverse",
+      "file": "university/university_31141_diverse.json.gz",
+      "requests": 960,
+      "request_sha256": "d9b9a72b3f90741e181ed57238cb682d020a367831c4ec72038307620f8babf2",
+      "gzip_sha256": "eedfde2c6c1c5a6dcfcfc57edaef2361868269d79f0c477f22a75a53b3a7bdea",
+      "holdout_seed": 81141,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "4",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "10",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "university",
+      "seed": 31141,
+      "strategy": "random",
+      "file": "university/university_31141_random.json.gz",
+      "requests": 960,
+      "request_sha256": "41e044fc9e3fc3c3e055c55fef703cbe97ff59755b4bda1bf92990b21097f905",
+      "gzip_sha256": "67b5ab29abba61e32ff49800c3df7286bb4a5a40e0ad91543abc1560b455d248",
+      "holdout_seed": 81141,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "8",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "4",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "university",
+      "seed": 31142,
+      "strategy": "tail",
+      "file": "university/university_31142_tail.json.gz",
+      "requests": 960,
+      "request_sha256": "13cdc8c0bb4e7dfd14ec0ea365af6b5a68ba009e1631d3d58e8431eacc69f050",
+      "gzip_sha256": "a8e6696c884079fe7b3f8c0f2af75b4f7ac3461c9e7f649cdde198418da658c3",
+      "holdout_seed": 81142,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "8",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "10",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "university",
+      "seed": 31142,
+      "strategy": "diverse",
+      "file": "university/university_31142_diverse.json.gz",
+      "requests": 960,
+      "request_sha256": "f730c60cd6042767e356824be67b3224b50328a03dfd73f2cfd24b1b3780d4ae",
+      "gzip_sha256": "050f59e6410af0bc919661479ae87cd2aa45e1bb52e6ebecd6acb2447372def1",
+      "holdout_seed": 81142,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "4",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "10",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "university",
+      "seed": 31142,
+      "strategy": "random",
+      "file": "university/university_31142_random.json.gz",
+      "requests": 960,
+      "request_sha256": "f730c60cd6042767e356824be67b3224b50328a03dfd73f2cfd24b1b3780d4ae",
+      "gzip_sha256": "050f59e6410af0bc919661479ae87cd2aa45e1bb52e6ebecd6acb2447372def1",
+      "holdout_seed": 81142,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "4",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "10",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "university",
+      "seed": 31143,
+      "strategy": "tail",
+      "file": "university/university_31143_tail.json.gz",
+      "requests": 960,
+      "request_sha256": "9a1d916d2743792712dbda3501e97e1edb8416962aa08625e1a1efac4839ab0e",
+      "gzip_sha256": "b8435f8312eba5cef3f9e98ff79fd8161ee287368532eba50ccb66844b1db30d",
+      "holdout_seed": 81143,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "8",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "10",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "university",
+      "seed": 31143,
+      "strategy": "diverse",
+      "file": "university/university_31143_diverse.json.gz",
+      "requests": 960,
+      "request_sha256": "ce9ff4948dbc44fd5ae3d03b26ab9549af28c7677b38454c490c96104a7e54bf",
+      "gzip_sha256": "92994314919543934c7c4c09c4d8b8a6e5f460c8e6c980e6ed83f4b7cc8569e5",
+      "holdout_seed": 81143,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "4",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "10",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "university",
+      "seed": 31143,
+      "strategy": "random",
+      "file": "university/university_31143_random.json.gz",
+      "requests": 960,
+      "request_sha256": "604941becdf9f916fdce3d7652e89d873e4948837f9e52c8a988f6130bf219d1",
+      "gzip_sha256": "c004bb177add066d5c4129349cb3b1d35cf2e4924fa4bc5b0f799b5acc92b1cf",
+      "holdout_seed": 81143,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "10",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "8",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "university",
+      "seed": 31144,
+      "strategy": "tail",
+      "file": "university/university_31144_tail.json.gz",
+      "requests": 960,
+      "request_sha256": "e07333f4fadb5b462ab775bacbae2d5e2049739f5aa3f056dfe551885b17f6f5",
+      "gzip_sha256": "7858e54baf6d557be19d3114fbf90748008ae74997f298a18687494255110852",
+      "holdout_seed": 81144,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "8",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "10",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "university",
+      "seed": 31144,
+      "strategy": "diverse",
+      "file": "university/university_31144_diverse.json.gz",
+      "requests": 960,
+      "request_sha256": "6e3ca2638f94ddb42e77d8aa3dabb419401163254f72eccb483aac028e66779f",
+      "gzip_sha256": "d8c344ba244785a69bcebdd4b6a52861e5aa351ae97b4f76e0081f440b716b11",
+      "holdout_seed": 81144,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "4",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "10",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "university",
+      "seed": 31144,
+      "strategy": "random",
+      "file": "university/university_31144_random.json.gz",
+      "requests": 960,
+      "request_sha256": "6e3ca2638f94ddb42e77d8aa3dabb419401163254f72eccb483aac028e66779f",
+      "gzip_sha256": "d8c344ba244785a69bcebdd4b6a52861e5aa351ae97b4f76e0081f440b716b11",
+      "holdout_seed": 81144,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "4",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "10",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "university",
+      "seed": 31145,
+      "strategy": "tail",
+      "file": "university/university_31145_tail.json.gz",
+      "requests": 960,
+      "request_sha256": "d2409c4c419f0574f7d85a061d0bd57c045030f282e20e87019f9d63680b97dd",
+      "gzip_sha256": "80cd904b0ce53560bacbe2df91a3af4f8889f45b4af85ec9008a135809daafab",
+      "holdout_seed": 81145,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "8",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "10",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "university",
+      "seed": 31145,
+      "strategy": "diverse",
+      "file": "university/university_31145_diverse.json.gz",
+      "requests": 960,
+      "request_sha256": "fd0b3dc9d0d821fa58eb782b7ee273695c8c04e53338db7b98c97f68b121de46",
+      "gzip_sha256": "ad88319e14bbd3faedf7138ed7fbbdad08e57da178914ac31f3a818df979d5d4",
+      "holdout_seed": 81145,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "4",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "10",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "university",
+      "seed": 31145,
+      "strategy": "random",
+      "file": "university/university_31145_random.json.gz",
+      "requests": 960,
+      "request_sha256": "f34d8ffb58aa038708a6edcaabb188c99b39789bd829de09fe34083fa1d28924",
+      "gzip_sha256": "b0ae8bf7f7e689be1ec304941d654afa42b4d37bb86f7d1865932ad93fea590a",
+      "holdout_seed": 81145,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "10",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "4",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "university",
+      "seed": 31146,
+      "strategy": "tail",
+      "file": "university/university_31146_tail.json.gz",
+      "requests": 960,
+      "request_sha256": "dc4e02f07fd7292257651d6672cb4a340dc03c6201c73cab90c803b661bfb763",
+      "gzip_sha256": "e1cd2328423458a025cf99a352793a5f471f43a138456fdcb823d8c1f675ee43",
+      "holdout_seed": 81146,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "8",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "10",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "university",
+      "seed": 31146,
+      "strategy": "diverse",
+      "file": "university/university_31146_diverse.json.gz",
+      "requests": 960,
+      "request_sha256": "dd5a76090da29c5bdce69d008eddfd76837265347bc37775f2a8334fee586c3f",
+      "gzip_sha256": "6044d1d63d18df5adae46ddb37d753c1391cec588426067e55e691957b8b72d8",
+      "holdout_seed": 81146,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "4",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "10",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "university",
+      "seed": 31146,
+      "strategy": "random",
+      "file": "university/university_31146_random.json.gz",
+      "requests": 960,
+      "request_sha256": "dd5a76090da29c5bdce69d008eddfd76837265347bc37775f2a8334fee586c3f",
+      "gzip_sha256": "6044d1d63d18df5adae46ddb37d753c1391cec588426067e55e691957b8b72d8",
+      "holdout_seed": 81146,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "4",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "10",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "university",
+      "seed": 31147,
+      "strategy": "tail",
+      "file": "university/university_31147_tail.json.gz",
+      "requests": 960,
+      "request_sha256": "3783b55095998b79233bf1c99df7d53c0e9ca33581998146583631091754d643",
+      "gzip_sha256": "d7578bdaec02363da6c5a63bc2bd6fd28a6944cc547a92b79e4a25c409ae50f6",
+      "holdout_seed": 81147,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "8",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "10",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "university",
+      "seed": 31147,
+      "strategy": "diverse",
+      "file": "university/university_31147_diverse.json.gz",
+      "requests": 960,
+      "request_sha256": "c804fe1487eedcb4d31776618396cc5ab619b9748b51217096d23bdc6d4d0f0e",
+      "gzip_sha256": "cb0e2c19d47771e7456f84f320a9a79890f2d0bdc6dd763ce422cd67906d1176",
+      "holdout_seed": 81147,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "4",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "10",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "university",
+      "seed": 31147,
+      "strategy": "random",
+      "file": "university/university_31147_random.json.gz",
+      "requests": 960,
+      "request_sha256": "9473fef857ebad812e36bc747272a25fedc068b693b5604742ab6a8002b0ef1c",
+      "gzip_sha256": "240046d42d899dc7030787687b5d2f5218214c04900031045d43cdaebbb6e49b",
+      "holdout_seed": 81147,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "10",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "4",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "university",
+      "seed": 31148,
+      "strategy": "tail",
+      "file": "university/university_31148_tail.json.gz",
+      "requests": 960,
+      "request_sha256": "a38fccd1bffb348bf1c96e3d3bcc8ca66ddb99dda3cba9f159f10dfd09cd0ea5",
+      "gzip_sha256": "1c219bb20ff2f069da45e7f03872f2f18aa0a097552d0aabb31b933a4dcdd3ce",
+      "holdout_seed": 81148,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "8",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "10",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "university",
+      "seed": 31148,
+      "strategy": "diverse",
+      "file": "university/university_31148_diverse.json.gz",
+      "requests": 960,
+      "request_sha256": "28328f93186a75f7b4fe9b962aa4a5cd4b2bfddef740133484ab7c69c12add27",
+      "gzip_sha256": "ffd6962665af9cc1a2b3587263e6c09b8f2a8f16f476f501d8f91b61ca5ede8d",
+      "holdout_seed": 81148,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "4",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "10",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "university",
+      "seed": 31148,
+      "strategy": "random",
+      "file": "university/university_31148_random.json.gz",
+      "requests": 960,
+      "request_sha256": "e1eefd93f3c6f7415a22c31bdeab5c573456e5f88fd9f1d61e9f15c8cc0dd760",
+      "gzip_sha256": "25faabf3ebc45b7f75dbb31e66ba33ce6b43d4aa1dfc216ffa391e0df25b2f24",
+      "holdout_seed": 81148,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "10",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "4",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "university",
+      "seed": 31149,
+      "strategy": "tail",
+      "file": "university/university_31149_tail.json.gz",
+      "requests": 960,
+      "request_sha256": "16bad516c5724d35196d0c1fd2e2d5909fe4354f194b592e4da3b99ca105a361",
+      "gzip_sha256": "f0e20ed655e966a3cf5cf91c79b34be914fe10f044bf800b8adf1758c6ef0c4a",
+      "holdout_seed": 81149,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "8",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "10",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "university",
+      "seed": 31149,
+      "strategy": "diverse",
+      "file": "university/university_31149_diverse.json.gz",
+      "requests": 960,
+      "request_sha256": "d3fbfaed18d5004b96d1fed4656803d587936e30dd42386c48de12e16beee1ee",
+      "gzip_sha256": "239c385d864bcac536cbc7eb0ac87ac7c9c214802ec6e7b14db23a5d369680ee",
+      "holdout_seed": 81149,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "4",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "10",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "university",
+      "seed": 31149,
+      "strategy": "random",
+      "file": "university/university_31149_random.json.gz",
+      "requests": 960,
+      "request_sha256": "503f7c8fe829117812b7e3302153b139e832c7091dae92546f66bf4ef12535b5",
+      "gzip_sha256": "2e13ae4227cdcb9e479bd0a0c57356cbb2e8930d543732d21bc565e217989365",
+      "holdout_seed": 81149,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "10",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "4",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "workforce",
+      "seed": 31138,
+      "strategy": "tail",
+      "file": "workforce/workforce_31138_tail.json.gz",
+      "requests": 960,
+      "request_sha256": "e78c74a680b7c4c53fc9661da607e95de94892335fcb782ae95d332b9bc77964",
+      "gzip_sha256": "9fb46597f1399d2446043277b623ac32d0036369017e1013c3a588202ded016e",
+      "holdout_seed": 81138,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "20",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "21",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "workforce",
+      "seed": 31138,
+      "strategy": "diverse",
+      "file": "workforce/workforce_31138_diverse.json.gz",
+      "requests": 960,
+      "request_sha256": "311d2edf24aec95fbcb8b2b9d1bcf35a82156b3ed36770a1d0995f6716d5a8ba",
+      "gzip_sha256": "256ccc3c6eb45611fa33125368386c3da53908d02b595e9bf7d789bef35688c6",
+      "holdout_seed": 81138,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "17",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "13",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "workforce",
+      "seed": 31138,
+      "strategy": "random",
+      "file": "workforce/workforce_31138_random.json.gz",
+      "requests": 960,
+      "request_sha256": "365dc185d49bb3ad86e02080b4149f994d31c02baed364e47dd62a018ce963d4",
+      "gzip_sha256": "0c17ccf0f184a8b1304e134e4b981e48808f4d5dc7abfa57106fe58516749bd7",
+      "holdout_seed": 81138,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "13",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "3",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "workforce",
+      "seed": 31139,
+      "strategy": "tail",
+      "file": "workforce/workforce_31139_tail.json.gz",
+      "requests": 960,
+      "request_sha256": "48824387bf04242ff4c18555836a5573217523b0f3a1c9c480dd60476b55576a",
+      "gzip_sha256": "81ebea1ef9f4f13d12a6693ff5b9a38dce9e41fdb83db83c6bfd32fdb0bb8244",
+      "holdout_seed": 81139,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "20",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "21",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "workforce",
+      "seed": 31139,
+      "strategy": "diverse",
+      "file": "workforce/workforce_31139_diverse.json.gz",
+      "requests": 960,
+      "request_sha256": "f4633187384ba45aceb128e02fcbd74a1a161b4228aebdba732fc1d7a34130de",
+      "gzip_sha256": "e13daeee8ca98f8491b4dad7cfdb8883634dd7dbc97a8550af6019d04965b451",
+      "holdout_seed": 81139,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "15",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "9",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "workforce",
+      "seed": 31139,
+      "strategy": "random",
+      "file": "workforce/workforce_31139_random.json.gz",
+      "requests": 960,
+      "request_sha256": "f59665e6da436051ae06e7ccbcf9c755e39b011eb1afb482c05d3e23771d8b63",
+      "gzip_sha256": "61823e7e7dda130b63680bacf48bae5cc921fa0b55800ba921f2b7815def7db7",
+      "holdout_seed": 81139,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "18",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "15",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "workforce",
+      "seed": 31140,
+      "strategy": "tail",
+      "file": "workforce/workforce_31140_tail.json.gz",
+      "requests": 960,
+      "request_sha256": "de54c18fe62c4a476deac0eb2c7434e20ed00bdd67ee0617a0e1682937f99934",
+      "gzip_sha256": "d925a239f7cddd368e1db74bf90b85942c9b79cd590099fc0e94480832ecbb9c",
+      "holdout_seed": 81140,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "20",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "21",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "workforce",
+      "seed": 31140,
+      "strategy": "diverse",
+      "file": "workforce/workforce_31140_diverse.json.gz",
+      "requests": 960,
+      "request_sha256": "b56081314a9813226fb56a1ab5916a555f0a0ec5041afbe99220f278b380f192",
+      "gzip_sha256": "5d9f4813fc9ef4b09ee7c4f3d62cc4063077607d89f1f5d5f02422cc44a49066",
+      "holdout_seed": 81140,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "4",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "9",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "workforce",
+      "seed": 31140,
+      "strategy": "random",
+      "file": "workforce/workforce_31140_random.json.gz",
+      "requests": 960,
+      "request_sha256": "c30b2634203587eb2bca98fefaf4081857422ad8c7e64a62363d5e78c08cede5",
+      "gzip_sha256": "150f8b9a0c1c53741ed736a3940155ff22856d0d74e011b53480bc7481484ecd",
+      "holdout_seed": 81140,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "3",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "5",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "workforce",
+      "seed": 31141,
+      "strategy": "tail",
+      "file": "workforce/workforce_31141_tail.json.gz",
+      "requests": 960,
+      "request_sha256": "a07d144fa8a68acdf046c68f968d56bc621e15639a94898d07c28ed4d6c1574c",
+      "gzip_sha256": "f2e0d675ac25b8c1da004071fe1b74fd6df965f9523c2424308249083375156c",
+      "holdout_seed": 81141,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "20",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "21",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "workforce",
+      "seed": 31141,
+      "strategy": "diverse",
+      "file": "workforce/workforce_31141_diverse.json.gz",
+      "requests": 960,
+      "request_sha256": "68be2b14bd709bbddfb8c8533b8898ba8fe18ab9df196f008f335d680f6b3467",
+      "gzip_sha256": "5b5526af8132cd4e2005397359ddcccc5d6971107d23fdb5c29b17c61ecd4382",
+      "holdout_seed": 81141,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "9",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "4",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "workforce",
+      "seed": 31141,
+      "strategy": "random",
+      "file": "workforce/workforce_31141_random.json.gz",
+      "requests": 960,
+      "request_sha256": "cf48fb91e3217450b83564699b39c419af045dc37a0ba97e042da128b01f8961",
+      "gzip_sha256": "7e379b4f09822e19756a9cb54c209b9f25f8476b1aca195dcc57aa4a2e01c993",
+      "holdout_seed": 81141,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "13",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "18",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "workforce",
+      "seed": 31142,
+      "strategy": "tail",
+      "file": "workforce/workforce_31142_tail.json.gz",
+      "requests": 960,
+      "request_sha256": "636087bc703d588dfb55ccc5028b8791036708b6bb13fe93f1a033eaf40aff74",
+      "gzip_sha256": "36687478d1386ea407b1ae500b0bad6ac8692f243a4874ffca5e6d28b30048c5",
+      "holdout_seed": 81142,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "20",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "21",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "workforce",
+      "seed": 31142,
+      "strategy": "diverse",
+      "file": "workforce/workforce_31142_diverse.json.gz",
+      "requests": 960,
+      "request_sha256": "05d5d93e1dcacbb9303a3a892b59a2b7382593b181affa2d9eb3636079b02d05",
+      "gzip_sha256": "f883605cce4047775c4d84502e9bda702d7d1deee760b5d0d5b91ee76ca6cd44",
+      "holdout_seed": 81142,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "17",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "4",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "workforce",
+      "seed": 31142,
+      "strategy": "random",
+      "file": "workforce/workforce_31142_random.json.gz",
+      "requests": 960,
+      "request_sha256": "fba8cc61fcae7bed4514c8f6762b791a4eb83b0ba7fffaf68e93285cea21bf1f",
+      "gzip_sha256": "172521ab334604add99c37a2360bacaf40dafa748c717c695b7c6a40e81b1b85",
+      "holdout_seed": 81142,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "5",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "3",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "workforce",
+      "seed": 31143,
+      "strategy": "tail",
+      "file": "workforce/workforce_31143_tail.json.gz",
+      "requests": 960,
+      "request_sha256": "dc4f844b3a1f9d6e9cdab8d8f681157b771260168be6107ecb10b6ae4aebb076",
+      "gzip_sha256": "7f94160c616c4cb5aa20c74a67a4335fee56df2dc35c53997d61819a36899e1b",
+      "holdout_seed": 81143,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "20",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "21",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "workforce",
+      "seed": 31143,
+      "strategy": "diverse",
+      "file": "workforce/workforce_31143_diverse.json.gz",
+      "requests": 960,
+      "request_sha256": "cda8ce62a546a6261b9077fcc083bc962265b63c988a0b030afebafd0ee9f97c",
+      "gzip_sha256": "a9641068ae9dd02567860b436951312673264c604594e98df7dbbbc5582ae599",
+      "holdout_seed": 81143,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "21",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "17",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "workforce",
+      "seed": 31143,
+      "strategy": "random",
+      "file": "workforce/workforce_31143_random.json.gz",
+      "requests": 960,
+      "request_sha256": "36048069fb1f9c8d377514b59536580e1f2241ce3464655d0144362928b37b5c",
+      "gzip_sha256": "8c1c43904b40d679cfa97ad43ac51552e8e9d06c5334c3cccd390b309549e191",
+      "holdout_seed": 81143,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "16",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "14",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "workforce",
+      "seed": 31144,
+      "strategy": "tail",
+      "file": "workforce/workforce_31144_tail.json.gz",
+      "requests": 960,
+      "request_sha256": "4810c045854483b6c64954725b0a281399ba20cc6e57c438d70d2e6373ec0718",
+      "gzip_sha256": "81d8fc113501aeac9a3f5d65f8c29f923e74363863515b71969e57a03e00d306",
+      "holdout_seed": 81144,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "20",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "21",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "workforce",
+      "seed": 31144,
+      "strategy": "diverse",
+      "file": "workforce/workforce_31144_diverse.json.gz",
+      "requests": 960,
+      "request_sha256": "61c63dc27d0336efd574fa11a40cfa4ee8ad9080b7c1b44a6a810661c153ee2e",
+      "gzip_sha256": "cf48fe780d1f4168087d7754b6f5f16e2752ec8649b0e3054381182dc272f446",
+      "holdout_seed": 81144,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "21",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "17",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "workforce",
+      "seed": 31144,
+      "strategy": "random",
+      "file": "workforce/workforce_31144_random.json.gz",
+      "requests": 960,
+      "request_sha256": "e2ab6d70354d923410dd9195fdf6755f849b1def84c90f15ed3c31a666bbb7bc",
+      "gzip_sha256": "060720651cf32cf5c464c0b27109954b288db9cd53385327e0dd3cbd4b069fe0",
+      "holdout_seed": 81144,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "3",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "4",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "workforce",
+      "seed": 31145,
+      "strategy": "tail",
+      "file": "workforce/workforce_31145_tail.json.gz",
+      "requests": 960,
+      "request_sha256": "23d9e0b87a5a0a372c078fd4288aab8b38fa658202e2edf194c2671489b59d67",
+      "gzip_sha256": "4602c97c21ba239e47ad9b53e7a27afadb349c6082cc4a57c05af3bef0c37014",
+      "holdout_seed": 81145,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "20",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "21",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "workforce",
+      "seed": 31145,
+      "strategy": "diverse",
+      "file": "workforce/workforce_31145_diverse.json.gz",
+      "requests": 960,
+      "request_sha256": "77c1c1d3a6e0f5c79220e74c6d8aabd80fa5ff96184fdc400a522e2e66739ba8",
+      "gzip_sha256": "ef38fd6bad205da61b88c379cb77ffd03e2e4d7cba8a47fe9a18a5a351c28a6c",
+      "holdout_seed": 81145,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "9",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "13",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "workforce",
+      "seed": 31145,
+      "strategy": "random",
+      "file": "workforce/workforce_31145_random.json.gz",
+      "requests": 960,
+      "request_sha256": "9bef8379da7782cb2fddff7ec3ebc4bb20fec075fbdf6f2ca12c3fc4d2d554e1",
+      "gzip_sha256": "83819e33176b6d30ecf65d60b0b643c1af69e1df03a39a913742b0252bedd3fd",
+      "holdout_seed": 81145,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "18",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "9",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "workforce",
+      "seed": 31146,
+      "strategy": "tail",
+      "file": "workforce/workforce_31146_tail.json.gz",
+      "requests": 960,
+      "request_sha256": "4b4fc1d8c6c4c02c6e3b845a90e943b8ac9cd823291274612a7c6d027566bc83",
+      "gzip_sha256": "c48035f9cdd6d7b383b721a55d12b54bbd12c55ae014825f816a2ebf990822e6",
+      "holdout_seed": 81146,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "20",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "21",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "workforce",
+      "seed": 31146,
+      "strategy": "diverse",
+      "file": "workforce/workforce_31146_diverse.json.gz",
+      "requests": 960,
+      "request_sha256": "32c5e42db9276e5c90c5cdaf59d89feb6615c287921156d6252dab921abd71c2",
+      "gzip_sha256": "6f624555c248712a8bf92f4f4deb7e435af816e43319fa321f72a83b12410f3f",
+      "holdout_seed": 81146,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "15",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "18",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "workforce",
+      "seed": 31146,
+      "strategy": "random",
+      "file": "workforce/workforce_31146_random.json.gz",
+      "requests": 960,
+      "request_sha256": "82fb05bbc6af4d35a35e1ff6b4be9e9a3c2420c466ce34914d8336fd2c6fb67e",
+      "gzip_sha256": "72bc6292f24c480de99ea531abfd1d4dd06abc52debcd6ea4eb532f329456830",
+      "holdout_seed": 81146,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "9",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "16",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "workforce",
+      "seed": 31147,
+      "strategy": "tail",
+      "file": "workforce/workforce_31147_tail.json.gz",
+      "requests": 960,
+      "request_sha256": "df57a7c9761ba05541d90e199ec6722bb2aa6f17b2d5136718943803f4389d0b",
+      "gzip_sha256": "8537b4cc4971c4344013f189cfffdf59386841b1de0c0dda7e099cc6a4a5bb2f",
+      "holdout_seed": 81147,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "20",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "21",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "workforce",
+      "seed": 31147,
+      "strategy": "diverse",
+      "file": "workforce/workforce_31147_diverse.json.gz",
+      "requests": 960,
+      "request_sha256": "8b7e66a1fead89e436b0c0ccb6181387dc284e2063a7ba46373da390ac30c67e",
+      "gzip_sha256": "45fe85981c2a1b53e02153b7dfaf242d84a940d8a4137c07949152a06e5087f2",
+      "holdout_seed": 81147,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "18",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "21",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "workforce",
+      "seed": 31147,
+      "strategy": "random",
+      "file": "workforce/workforce_31147_random.json.gz",
+      "requests": 960,
+      "request_sha256": "839e79fb11adbe9d8a2188dbc85e521a257e67ce1c707b9f86c850e35d1836fd",
+      "gzip_sha256": "069022a343ea2ce712cc9fdfc0cddf1e41b31dee1854a13a752f2c8d4fbfd123",
+      "holdout_seed": 81147,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "20",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "18",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "workforce",
+      "seed": 31148,
+      "strategy": "tail",
+      "file": "workforce/workforce_31148_tail.json.gz",
+      "requests": 960,
+      "request_sha256": "66180e8a3618721e8f7ab1b18ec9b7ad75d450ee44d557be8d083c2e714b12d3",
+      "gzip_sha256": "e505ae388f58ad405a09b6744aeb18fd2d960d6f5febdf9674458f7ab119fdb1",
+      "holdout_seed": 81148,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "20",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "21",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "workforce",
+      "seed": 31148,
+      "strategy": "diverse",
+      "file": "workforce/workforce_31148_diverse.json.gz",
+      "requests": 960,
+      "request_sha256": "84b37135fb0dd610f532ad3be8b3a29392f90bb9bd81a540373756da5bdf0903",
+      "gzip_sha256": "3c4593465f1d85c692db4d0eda87e43dcd0fd4972c8e02c151cbbec53c912ed4",
+      "holdout_seed": 81148,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "3",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "18",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "workforce",
+      "seed": 31148,
+      "strategy": "random",
+      "file": "workforce/workforce_31148_random.json.gz",
+      "requests": 960,
+      "request_sha256": "3cdca63f472e8569a130d9faeee29b87c5eed7d5e79f32235ca49973e09549ad",
+      "gzip_sha256": "4692b2e604f7d28fda6dbdb36720430892956395ca9037557fdb6d104733c6dc",
+      "holdout_seed": 81148,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "17",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "4",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "workforce",
+      "seed": 31149,
+      "strategy": "tail",
+      "file": "workforce/workforce_31149_tail.json.gz",
+      "requests": 960,
+      "request_sha256": "603dfce6a2a7049ecff1eb7fc280dcb210e42ba87ea90b7536d9ef5cc68dadd3",
+      "gzip_sha256": "721a9435dfd7e788409108e7116a6c4d4f1f175ff4f8ab1be579cc14925a347c",
+      "holdout_seed": 81149,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "20",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "21",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "workforce",
+      "seed": 31149,
+      "strategy": "diverse",
+      "file": "workforce/workforce_31149_diverse.json.gz",
+      "requests": 960,
+      "request_sha256": "a8d24cb046582d9cdd0abdf91dad19fa27c20a43967a2cd41638948df8f5dbc9",
+      "gzip_sha256": "f57d31a3b7c9607640974ada72f70a4e0585860565fa164a168d071926750581",
+      "holdout_seed": 81149,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "15",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "13",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "workforce",
+      "seed": 31149,
+      "strategy": "random",
+      "file": "workforce/workforce_31149_random.json.gz",
+      "requests": 960,
+      "request_sha256": "cd31dac31e89ee7ab056a4414897d6a88c121723b3d743499a7490f02a9e6478",
+      "gzip_sha256": "9a7565d84684ce5dfc3c808c1d59a7b9d62f2de3ccea2beb5029f2e179d011ff",
+      "holdout_seed": 81149,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "16",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "19",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "edocument",
+      "seed": 31138,
+      "strategy": "tail",
+      "file": "edocument/edocument_31138_tail.json.gz",
+      "requests": 960,
+      "request_sha256": "142039f1a99801a6cb21b83639626d11fad9ea48cf725bc846db161d8fc44521",
+      "gzip_sha256": "74c2783064e183ea4a7ab35e6a5fc18c3bff7d87c4d27637a5e39d0b15728c2c",
+      "holdout_seed": 81138,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "21",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "24",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "edocument",
+      "seed": 31138,
+      "strategy": "diverse",
+      "file": "edocument/edocument_31138_diverse.json.gz",
+      "requests": 960,
+      "request_sha256": "4cb1141f9312fc9cacb9ce9cdd1160a509373e210e13e773cb3dc7a391577b94",
+      "gzip_sha256": "aea187144ac68aa4e21ad134e3d0a22fc7759963421681a375827cc71626d8f0",
+      "holdout_seed": 81138,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "18",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "7",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "edocument",
+      "seed": 31138,
+      "strategy": "random",
+      "file": "edocument/edocument_31138_random.json.gz",
+      "requests": 960,
+      "request_sha256": "640c3a182847b308ab771e64837ac533b32f662d4211a3f1d1659f5d172e5ec0",
+      "gzip_sha256": "dc663d00e839fe14a0b4d5a4bd6cb3f9f514299e9bffd6b9396bbafbfdb98c59",
+      "holdout_seed": 81138,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "12",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "21",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "edocument",
+      "seed": 31139,
+      "strategy": "tail",
+      "file": "edocument/edocument_31139_tail.json.gz",
+      "requests": 960,
+      "request_sha256": "95331ab5e0246c130ad67e359fe72e38123892147add7fe4ef1eb09e31fbe940",
+      "gzip_sha256": "f4d7c7b817723b985b220e06731e3a5b14d3736172cccd3ae79c26362fe8b94f",
+      "holdout_seed": 81139,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "21",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "24",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "edocument",
+      "seed": 31139,
+      "strategy": "diverse",
+      "file": "edocument/edocument_31139_diverse.json.gz",
+      "requests": 960,
+      "request_sha256": "644a3574655571ebb7c16d9ec07757f3e2290a55a2d2cc28b88c9101f6b42347",
+      "gzip_sha256": "66e78400daa15d26ab0542097b3e1669261cbc65949d8d9bc12bbd364ee4fdf5",
+      "holdout_seed": 81139,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "7",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "8",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "edocument",
+      "seed": 31139,
+      "strategy": "random",
+      "file": "edocument/edocument_31139_random.json.gz",
+      "requests": 960,
+      "request_sha256": "282b83cda97ee6e318db8ca8b98fcb65e0b55f7f6dbbd594be48b5be1787cf3c",
+      "gzip_sha256": "b47670232672934156d2c89526986bb05353f5ed28d86b739b9832ca1d08fa91",
+      "holdout_seed": 81139,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "18",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "14",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "edocument",
+      "seed": 31140,
+      "strategy": "tail",
+      "file": "edocument/edocument_31140_tail.json.gz",
+      "requests": 960,
+      "request_sha256": "f6ee29532d88d48ff48d89c964043e9a04352ba8fb047fda6ac5738934c626dc",
+      "gzip_sha256": "97d3a8b9430da978440a51b7d6944c90cb4a1547a393af08d09ea410f5f3d218",
+      "holdout_seed": 81140,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "21",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "24",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "edocument",
+      "seed": 31140,
+      "strategy": "diverse",
+      "file": "edocument/edocument_31140_diverse.json.gz",
+      "requests": 960,
+      "request_sha256": "512f8f2cc1414c75395276c71c056677ebccd7be66528587fcc121986a5ee923",
+      "gzip_sha256": "ebee56c8ab7ecb6ab688305c2390a5a2c0dc9d53574df8cc1e316154eee2b0ca",
+      "holdout_seed": 81140,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "7",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "9",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "edocument",
+      "seed": 31140,
+      "strategy": "random",
+      "file": "edocument/edocument_31140_random.json.gz",
+      "requests": 960,
+      "request_sha256": "945119579b4830680c2bc25e69dc06e167c24755ac33c00123f0deded54c84f4",
+      "gzip_sha256": "aa95020c68ea08c23604de84a111c1abb7cf9a2020089690a1168745b5250b10",
+      "holdout_seed": 81140,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "4",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "8",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "edocument",
+      "seed": 31141,
+      "strategy": "tail",
+      "file": "edocument/edocument_31141_tail.json.gz",
+      "requests": 960,
+      "request_sha256": "8f3823230c82aa9bc12fc5ce97a1869226607a3edd9717fbf15c32a9ea057cd4",
+      "gzip_sha256": "cc446a72e4d856b5fe9e691e0639f1294a864bcd66fb5a14cc8f9b35b2e43e2a",
+      "holdout_seed": 81141,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "21",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "24",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "edocument",
+      "seed": 31141,
+      "strategy": "diverse",
+      "file": "edocument/edocument_31141_diverse.json.gz",
+      "requests": 960,
+      "request_sha256": "e088b372f8f9747176430e46d5216243c4daf25fe6debfcff7c236f54963296f",
+      "gzip_sha256": "2b9572770965e90a80aad577abfb41380200cc12d806c4ad98a8520091f61e1f",
+      "holdout_seed": 81141,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "7",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "8",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "edocument",
+      "seed": 31141,
+      "strategy": "random",
+      "file": "edocument/edocument_31141_random.json.gz",
+      "requests": 960,
+      "request_sha256": "c345fbb7e9edaf7fb32ad755f2fa270d65072abea643ec803dec954199a8e32a",
+      "gzip_sha256": "160d94316a487b60d5745e3dfe48c445f267a1e151b7dee573a4f655a98baf04",
+      "holdout_seed": 81141,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "12",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "18",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "edocument",
+      "seed": 31142,
+      "strategy": "tail",
+      "file": "edocument/edocument_31142_tail.json.gz",
+      "requests": 960,
+      "request_sha256": "7ec196f08760c42ce5e968ef6b837e4678b38c2b60eb067d5f89a33900b2c50c",
+      "gzip_sha256": "81a022fa023c9a0a707ce62b096515c87de797f4ead2c70048fb794d4c182516",
+      "holdout_seed": 81142,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "21",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "24",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "edocument",
+      "seed": 31142,
+      "strategy": "diverse",
+      "file": "edocument/edocument_31142_diverse.json.gz",
+      "requests": 960,
+      "request_sha256": "e638a4555e105e8ffaa9b992e9dec3f0240cacb16b333726779d77730c06aecc",
+      "gzip_sha256": "c370f3953d9e82b63874d37e5587f05fe1387c4ca27cab94947f03a5b8c51439",
+      "holdout_seed": 81142,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "9",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "18",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "edocument",
+      "seed": 31142,
+      "strategy": "random",
+      "file": "edocument/edocument_31142_random.json.gz",
+      "requests": 960,
+      "request_sha256": "63d8398ff1da1635a8cc9eb2b1a9a99b960a7b01277034364521b88eb99cec74",
+      "gzip_sha256": "3269ddeca2ebd8007372a27189334aa69caa66f37080bdb7e0268937349b610c",
+      "holdout_seed": 81142,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "8",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "21",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "edocument",
+      "seed": 31143,
+      "strategy": "tail",
+      "file": "edocument/edocument_31143_tail.json.gz",
+      "requests": 960,
+      "request_sha256": "5eedb72a41cd0c152b9da049d368a796582fa77d449a74e3fe13ea9e38ace7e0",
+      "gzip_sha256": "d2ff033c3705d5e75d35f36b252925e26f28a354921e707b7f1f0eaec209f951",
+      "holdout_seed": 81143,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "21",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "24",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "edocument",
+      "seed": 31143,
+      "strategy": "diverse",
+      "file": "edocument/edocument_31143_diverse.json.gz",
+      "requests": 960,
+      "request_sha256": "379c26709bf934dfa2c36a6a71a0054f09375b40d55b53700cfabbe890783079",
+      "gzip_sha256": "a47e2fd97de80853604ada9da6796a3469006480725582504481c9724f799b17",
+      "holdout_seed": 81143,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "8",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "9",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "edocument",
+      "seed": 31143,
+      "strategy": "random",
+      "file": "edocument/edocument_31143_random.json.gz",
+      "requests": 960,
+      "request_sha256": "8ff9cd6a611b48726d70a64806745bec068a57c67cd503ada105e2ce480e515b",
+      "gzip_sha256": "62bd918e74621eb84f368b36daefb8878ef5dd885ca4047cc574a5aefd18e105",
+      "holdout_seed": 81143,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "16",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "13",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "edocument",
+      "seed": 31144,
+      "strategy": "tail",
+      "file": "edocument/edocument_31144_tail.json.gz",
+      "requests": 960,
+      "request_sha256": "6f4b29d6a27864a18bece14c45eb04aba7733164fdb2ca040e284b5df1ea00f4",
+      "gzip_sha256": "c33d2dfa409c7a1f89f851ff5862174fa83f6bdc49bc77e3344fa058740a751d",
+      "holdout_seed": 81144,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "21",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "24",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "edocument",
+      "seed": 31144,
+      "strategy": "diverse",
+      "file": "edocument/edocument_31144_diverse.json.gz",
+      "requests": 960,
+      "request_sha256": "b31c7b10b95a89e83f2c631e885424e3ed697fa4a2d7294e96e21968902387c2",
+      "gzip_sha256": "11e327f1a93af3f263a403f079c568ab2b81f3405deead82238839ce6c48bea7",
+      "holdout_seed": 81144,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "9",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "7",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "edocument",
+      "seed": 31144,
+      "strategy": "random",
+      "file": "edocument/edocument_31144_random.json.gz",
+      "requests": 960,
+      "request_sha256": "4a1361225cadf2afb155c91a9bfd1e571264b3095b8365862cbb42606b1adffd",
+      "gzip_sha256": "3b45dc9cdc9ac35c16f1c1514d3d493aaef574c4d498fd645cfffc78576638b6",
+      "holdout_seed": 81144,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "4",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "7",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "edocument",
+      "seed": 31145,
+      "strategy": "tail",
+      "file": "edocument/edocument_31145_tail.json.gz",
+      "requests": 960,
+      "request_sha256": "6eab744e17eb57f485b0df32252ab0650c7f62c1d0bf79136f180b28170b106f",
+      "gzip_sha256": "e38ac7c6f1c011fea16ad318c239299747bc2580b9bd9181002007d2ee08bb95",
+      "holdout_seed": 81145,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "21",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "24",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "edocument",
+      "seed": 31145,
+      "strategy": "diverse",
+      "file": "edocument/edocument_31145_diverse.json.gz",
+      "requests": 960,
+      "request_sha256": "12139de1f0a6dafe84c487c624b0cfc7a512c6ccd8913539345dcf6bb65e98e9",
+      "gzip_sha256": "b0fcb7d41907c7821ecbf9f0efeb3b8b6baaf3879e78242a6f6560381c8c305d",
+      "holdout_seed": 81145,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "18",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "9",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "edocument",
+      "seed": 31145,
+      "strategy": "random",
+      "file": "edocument/edocument_31145_random.json.gz",
+      "requests": 960,
+      "request_sha256": "0c289f474729de8c0300c45d7cdb5fcbf76dba73eb0d5e41feda63d6551982a1",
+      "gzip_sha256": "1d9c35f266c7bb58d7260278bf920df43905cddcba00680e06e58da4a8c23f42",
+      "holdout_seed": 81145,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "18",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "21",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "edocument",
+      "seed": 31146,
+      "strategy": "tail",
+      "file": "edocument/edocument_31146_tail.json.gz",
+      "requests": 960,
+      "request_sha256": "2670067b6676d4991521dd3fc58f812bc06f34dedb9fe7fc5df17a8d6f908066",
+      "gzip_sha256": "1fde040786982139a7c97b4fbc271c11aaa58fdf775cb6ab75cf8e2a9acfba33",
+      "holdout_seed": 81146,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "21",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "24",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "edocument",
+      "seed": 31146,
+      "strategy": "diverse",
+      "file": "edocument/edocument_31146_diverse.json.gz",
+      "requests": 960,
+      "request_sha256": "4f87f8609639f4acb7f043cb419341843d0e17a11d41f3f252e3f7cb6a7ff3d2",
+      "gzip_sha256": "c17ffad1d6ce508b09df7e4e0c65972d6e516dde87a47054a3a8e209615fb77b",
+      "holdout_seed": 81146,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "18",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "8",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "edocument",
+      "seed": 31146,
+      "strategy": "random",
+      "file": "edocument/edocument_31146_random.json.gz",
+      "requests": 960,
+      "request_sha256": "89dde48de0de14c2a77d9ccff6f7dab3839e51c37ad78000dd084d6817f5298e",
+      "gzip_sha256": "e8ed9ab1e4fa09e920904985f0c80dbdeaf3921a54bd2c5a2964f0481dd7c91a",
+      "holdout_seed": 81146,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "9",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "16",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "edocument",
+      "seed": 31147,
+      "strategy": "tail",
+      "file": "edocument/edocument_31147_tail.json.gz",
+      "requests": 960,
+      "request_sha256": "3312e997b7fd373d5ca6ac1132f213dba73b9e892d3b7b0d9cb36e0f80f18fda",
+      "gzip_sha256": "fb2ca1aa17661ba5f8f1234134fd4a0b5e73dc5b49f88e95359840d7877975cb",
+      "holdout_seed": 81147,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "21",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "24",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "edocument",
+      "seed": 31147,
+      "strategy": "diverse",
+      "file": "edocument/edocument_31147_diverse.json.gz",
+      "requests": 960,
+      "request_sha256": "1de0e1cfc7bd804bc232e28ea3a4716db18691cf5a6ac07e98606a3837547dd3",
+      "gzip_sha256": "9fc70da5371bd2135d2d665950809a52c3461c402262005788e37fb836481a67",
+      "holdout_seed": 81147,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "7",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "18",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "edocument",
+      "seed": 31147,
+      "strategy": "random",
+      "file": "edocument/edocument_31147_random.json.gz",
+      "requests": 960,
+      "request_sha256": "f7b445818f215a5128304f79662a1803d97b6c463b0c57df3b37f7aab69b211a",
+      "gzip_sha256": "3ba149ca6fc7d663f3dbf34e78efe1c34ccd2800b0ff430adf8129dae627fec4",
+      "holdout_seed": 81147,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "20",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "18",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "edocument",
+      "seed": 31148,
+      "strategy": "tail",
+      "file": "edocument/edocument_31148_tail.json.gz",
+      "requests": 960,
+      "request_sha256": "9bfd2616faae19c66ba6229ee10c83d0b7fa6e25df656cb39d2ef0e2f176acc2",
+      "gzip_sha256": "1863d26c2670617599e30c8b3c0e7d2bf11d27e90a39a8c007c1c3d998eeb150",
+      "holdout_seed": 81148,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "21",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "24",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "edocument",
+      "seed": 31148,
+      "strategy": "diverse",
+      "file": "edocument/edocument_31148_diverse.json.gz",
+      "requests": 960,
+      "request_sha256": "a4a9f18fbd7a51f9a24d82d0f770ad4a2da8ad0ac7638682d4370b618222ecbb",
+      "gzip_sha256": "429f95e7547854e3f8332107ff4561bb08dd9a48fab6f265590445f24611304e",
+      "holdout_seed": 81148,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "7",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "18",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "edocument",
+      "seed": 31148,
+      "strategy": "random",
+      "file": "edocument/edocument_31148_random.json.gz",
+      "requests": 960,
+      "request_sha256": "786751c7d6fde4b82905bc70f616abc004081fab95ee4aad5c231af3a7cd57d4",
+      "gzip_sha256": "0fff4edaa625344cb0f9d6ef088f12061e116a5021248e33fb9be9b3ebaf47d5",
+      "holdout_seed": 81148,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "17",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "7",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "edocument",
+      "seed": 31149,
+      "strategy": "tail",
+      "file": "edocument/edocument_31149_tail.json.gz",
+      "requests": 960,
+      "request_sha256": "ae719a2f03bdbbe7c820b0b06b13e411110ebaaf472fb67e80fbb64041e4bebe",
+      "gzip_sha256": "92d8170d78baca4aaab9577c22937913b76ed4df114729a7f36b3b5f8264dc6c",
+      "holdout_seed": 81149,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "21",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "24",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "edocument",
+      "seed": 31149,
+      "strategy": "diverse",
+      "file": "edocument/edocument_31149_diverse.json.gz",
+      "requests": 960,
+      "request_sha256": "94d11504d458458a0e95b9cc889c3f6ad268da20475465a10e36b663afea68e4",
+      "gzip_sha256": "9bfc2b78be50a3a664f416f36d2a1d6805a01c270f7f710ecce0744ed7421d42",
+      "holdout_seed": 81149,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "9",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "8",
+          "removed_rule_key": null
+        }
+      ]
+    },
+    {
+      "domain": "edocument",
+      "seed": 31149,
+      "strategy": "random",
+      "file": "edocument/edocument_31149_random.json.gz",
+      "requests": 960,
+      "request_sha256": "41b03f13a052cc90ed9b49fb7c13c386924555406f08684af9cd8d122f0f92af",
+      "gzip_sha256": "265656bf5c7374309de7f19c3f92e967c2a4d2b2e8cf6171d64c8b084306d982",
+      "holdout_seed": 81149,
+      "holdout_changes": [
+        {
+          "batch": 2,
+          "added_rule_id": "16",
+          "removed_rule_key": null
+        },
+        {
+          "batch": 4,
+          "added_rule_id": "19",
+          "removed_rule_key": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "regression.json.gz": "45146ff047484d3deae74a70d510478383f5448c897ac042cc9594e34ba2eda3",
+  "cases": 42,
+  "logical_comparisons": 54,
+  "origin": "Unmodified archived seed-repair confirmation 601\u2013602, selected/R+C/partition; synthetic benchmark policies only"
+}

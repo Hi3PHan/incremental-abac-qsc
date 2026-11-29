@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.research-venv/
+.research-runtime/
+
+# Editors
+.idea/
+.vscode/
+*.swp
+
+# Run outputs: never commit them into this snapshot
+/outputs/
+/runs/
+research/**/output/
+research/**/output_*/
+research/**/matched_output*/
+research/**/runs/
+*.ndjson

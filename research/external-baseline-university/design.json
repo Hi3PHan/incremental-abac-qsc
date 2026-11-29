@@ -1,0 +1,22 @@
+{
+  "purpose": "External-method baseline on University only (user decision): the non-LLM miner of Kumar, Sundaram, Sural (2026, MIT) -- SG (Xu-Stoller-style seed-and-generalize) and FCA closures, denial validity filter, dominance pruning, greedy set cover -- run inside the same incremental protocol and paired with the stored S0/M0/QSC cells on identical tapes.",
+  "external_code": "third_party/kumar2026_core.py: verbatim functions from github.com/koods1/semantic-abac-mining commit 82773963efc28093e3f7868fc5cb89fb6bf3f8ca (abac_mining.py sha256 recorded in the module header). Not modified.",
+  "adapter": "Per operation a and batch t: positives = promoted permissions Pi_t of a; negatives = permissions of a seen in denied requests that were never promoted and are not allowed by P_t. Requests are encoded with subject attributes 's.<name>' and object attributes 'o.<name>' (id/uid/rid excluded; every value of a multi-valued attribute sets its bit). A rule mask becomes a PolicyRule with one-value conditions and the single operation. Candidates whose NewAllow is empty or misses the outstanding demand D_t are dropped, as for every generator in the engine; remaining ones get the engine's AHP features through scope_pool.adapt. Candidates that adapt rejects (one subject) are dropped and counted.",
+  "arms": {
+    "EXTG": "External pipeline: SG + FCA pool, validity filter, dominance pruning, greedy set-cover order (rules sorted by marginal gain, then the rest by coverage); static review of the first K = 10 in that order (budget_aware_review = false, AHP re-ranking disabled). M0 profile otherwise.",
+    "EXTQ": "External generator inside the proposed review: the same pool (capped at 128 in greedy order) replaces M0 + Q-search; Q-review with rejection-implied compression unchanged. QSC profile otherwise."
+  },
+  "fixed_parameters": "Kumar defaults: delta_max 0, FCA sigma 0.01, k 3, max_groups 200000, seed 0.",
+  "dataset": "university",
+  "seeds": [31138,31139,31140,31141,31142,31143,31144,31145,31146,31147,31148,31149],
+  "seed_note": "Seeds reused on purpose for pairing; EXT outcomes unseen; no parameter is tuned.",
+  "strategies": ["tail","diverse","random"],
+  "scenario": "clean",
+  "cells": 72,
+  "preflight": "Seed 31119 diverse, University, both arms: same request hash as the stored preflight; config differs from M0 (EXTG: budget_aware_review only) or QSC (EXTQ: none); zero invalid permissions; feedback readback passes; EXTQ passes stress_audit; EXTG review order equals the first 10 pool entries minus risk-filtered ones; the external pool is non-empty in at least one batch.",
+  "primary": "Full, Permission, actual feedback, review precision, RMST H3: EXTG versus S0, M0 and QSC; EXTQ versus QSC.",
+  "statistics": "Mean 3 strategies in seed then mean 12 seeds; paired bootstrap 10000 by seed, RNG42.",
+  "reading_rule": "A direction is claimed only when the 95% CI excludes 0. Workforce and eDocument are not run (more than 62 predicates; needs a bitset port).",
+  "stopping": "All 72 cells once; no change after outcomes.",
+  "default_changed": false
+}

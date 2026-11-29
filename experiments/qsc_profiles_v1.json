@@ -1,0 +1,450 @@
+{
+  "version": "qsc-v1",
+  "native_source_sha256": "0bdffd9eb82abc9ca804e4fd7c775a94c3d37fa1826b64f659e5fc699571ac1e",
+  "protocol": {
+    "events": 960,
+    "batches": 8,
+    "batch_size": 120,
+    "holdouts_requested": 2,
+    "review_top_k": 10
+  },
+  "datasets_sha256": {
+    "university": "b4ecf2a1285f892153f6464e96b302b93027e90e12bc9522a59641d048671736",
+    "workforce": "d033ca2c8a4046abf6d04669b22bfc88dc1592ab1c1d340fda199261477a0bfe",
+    "edocument": "075e2a6709099ee935a60e7d8329c485e2bdaff605e08903725fbc60378a73fd"
+  },
+  "profiles": {
+    "university": {
+      "review_selection_mode": "q_global",
+      "q_single_subject_multi_object": false,
+      "compress_rejection_reviews": true,
+      "candidate_pool_mode": "m0_plus_q_search",
+      "completion_trace": true,
+      "review_queue": false,
+      "triage": {
+        "mode": "proposed",
+        "min_support": 4,
+        "min_batches": 2,
+        "min_subjects": 2,
+        "min_objects": 2,
+        "score_threshold": 0.75,
+        "weighting_mode": "ahp",
+        "entropy_lambda": 0.5,
+        "entropy_score_threshold": 0.5,
+        "warmup_batches": 3,
+        "weighted_score_threshold": 0.5,
+        "weight_lambda": 0.5,
+        "recalibration_interval": 0,
+        "ahp_consistency_threshold": 0.1,
+        "ahp_on_inconsistent": "raise",
+        "ahp_pairwise_matrix": [
+          [
+            1.0,
+            1.333333333333,
+            1.333333333333
+          ],
+          [
+            0.75,
+            1.0,
+            1.0
+          ],
+          [
+            0.75,
+            1.0,
+            1.0
+          ]
+        ],
+        "excluded_subject_attributes": [
+          "id",
+          "uid"
+        ],
+        "excluded_object_attributes": [
+          "id",
+          "rid"
+        ],
+        "group_max_age_batches": 20,
+        "max_emitted_ids": 200000
+      },
+      "candidate": {
+        "new_allow_evidence": false,
+        "retain_representations": false,
+        "scoring_mode": "ahp",
+        "entropy_lambda": 0.5,
+        "excluded_subject_attributes": [
+          "id",
+          "uid"
+        ],
+        "excluded_object_attributes": [
+          "id",
+          "rid"
+        ],
+        "require_both_sides": true,
+        "w_demand_coverage": 0.35,
+        "w_stability": 0.25,
+        "w_diversity": 0.15,
+        "w_support": 0.1,
+        "w_expansion_risk": -0.15,
+        "w_complexity": -0.05,
+        "condition_mode": "intersection",
+        "dominant_threshold": 0.8,
+        "drop_one_generalization": true,
+        "max_generalizations_per_rule": 8,
+        "max_generalizations_per_batch": 128,
+        "simplify_before_generalization": true,
+        "generalization_order": "forward",
+        "partition_seed_mode": "rejected",
+        "partition_max_per_source": 8,
+        "partition_max_per_batch": 128,
+        "partition_min_users": 2,
+        "weight_lambda": 0.5,
+        "warmup_batches": 3,
+        "recalibration_interval": 0,
+        "ahp_consistency_threshold": 0.1,
+        "ahp_on_inconsistent": "raise",
+        "ahp_pairwise_matrix": [
+          [
+            1.0,
+            2.333333333333,
+            3.5,
+            1.4,
+            2.333333333333
+          ],
+          [
+            0.428571428571,
+            1.0,
+            1.5,
+            0.6,
+            1.0
+          ],
+          [
+            0.285714285714,
+            0.666666666667,
+            1.0,
+            0.4,
+            0.666666666667
+          ],
+          [
+            0.714285714286,
+            1.666666666667,
+            2.5,
+            1.0,
+            1.666666666667
+          ],
+          [
+            0.428571428571,
+            1.0,
+            1.5,
+            0.6,
+            1.0
+          ]
+        ]
+      },
+      "biclique_min_support": 2,
+      "review_top_k": 10,
+      "review_mode": "oracle",
+      "maintenance_mode": "local",
+      "semantic_subsumption": true,
+      "compaction_exposure_threshold": 1.0,
+      "compaction_interval": 0,
+      "diagnostics": false,
+      "measure_memory": false,
+      "budget_aware_review": true,
+      "max_expansion_risk": 0.95,
+      "union_subsumption": true,
+      "extended_compaction": true,
+      "efficient_review": true,
+      "demand_graph_mode": "history",
+      "mining_evidence_mode": "current_deny"
+    },
+    "workforce": {
+      "review_selection_mode": "q_global",
+      "q_single_subject_multi_object": true,
+      "compress_rejection_reviews": true,
+      "candidate_pool_mode": "m0_plus_q_search",
+      "completion_trace": true,
+      "review_queue": false,
+      "triage": {
+        "mode": "proposed",
+        "min_support": 4,
+        "min_batches": 2,
+        "min_subjects": 2,
+        "min_objects": 2,
+        "score_threshold": 0.75,
+        "weighting_mode": "ahp",
+        "entropy_lambda": 0.5,
+        "entropy_score_threshold": 0.5,
+        "warmup_batches": 3,
+        "weighted_score_threshold": 0.5,
+        "weight_lambda": 0.5,
+        "recalibration_interval": 0,
+        "ahp_consistency_threshold": 0.1,
+        "ahp_on_inconsistent": "raise",
+        "ahp_pairwise_matrix": [
+          [
+            1.0,
+            1.333333333333,
+            1.333333333333
+          ],
+          [
+            0.75,
+            1.0,
+            1.0
+          ],
+          [
+            0.75,
+            1.0,
+            1.0
+          ]
+        ],
+        "excluded_subject_attributes": [
+          "id",
+          "uid"
+        ],
+        "excluded_object_attributes": [
+          "id",
+          "rid"
+        ],
+        "group_max_age_batches": 20,
+        "max_emitted_ids": 200000
+      },
+      "candidate": {
+        "new_allow_evidence": false,
+        "retain_representations": false,
+        "scoring_mode": "ahp",
+        "entropy_lambda": 0.5,
+        "excluded_subject_attributes": [
+          "id",
+          "uid"
+        ],
+        "excluded_object_attributes": [
+          "id",
+          "rid"
+        ],
+        "require_both_sides": true,
+        "w_demand_coverage": 0.35,
+        "w_stability": 0.25,
+        "w_diversity": 0.15,
+        "w_support": 0.1,
+        "w_expansion_risk": -0.15,
+        "w_complexity": -0.05,
+        "condition_mode": "intersection",
+        "dominant_threshold": 0.8,
+        "drop_one_generalization": true,
+        "max_generalizations_per_rule": 8,
+        "max_generalizations_per_batch": 128,
+        "simplify_before_generalization": true,
+        "generalization_order": "forward",
+        "partition_seed_mode": "disabled",
+        "partition_max_per_source": 8,
+        "partition_max_per_batch": 128,
+        "partition_min_users": 2,
+        "weight_lambda": 0.5,
+        "warmup_batches": 3,
+        "recalibration_interval": 0,
+        "ahp_consistency_threshold": 0.1,
+        "ahp_on_inconsistent": "raise",
+        "ahp_pairwise_matrix": [
+          [
+            1.0,
+            2.333333333333,
+            3.5,
+            1.4,
+            2.333333333333
+          ],
+          [
+            0.428571428571,
+            1.0,
+            1.5,
+            0.6,
+            1.0
+          ],
+          [
+            0.285714285714,
+            0.666666666667,
+            1.0,
+            0.4,
+            0.666666666667
+          ],
+          [
+            0.714285714286,
+            1.666666666667,
+            2.5,
+            1.0,
+            1.666666666667
+          ],
+          [
+            0.428571428571,
+            1.0,
+            1.5,
+            0.6,
+            1.0
+          ]
+        ]
+      },
+      "biclique_min_support": 2,
+      "review_top_k": 10,
+      "review_mode": "oracle",
+      "maintenance_mode": "local",
+      "semantic_subsumption": true,
+      "compaction_exposure_threshold": 1.0,
+      "compaction_interval": 0,
+      "diagnostics": false,
+      "measure_memory": false,
+      "budget_aware_review": true,
+      "max_expansion_risk": 1.0,
+      "union_subsumption": true,
+      "extended_compaction": true,
+      "efficient_review": true,
+      "demand_graph_mode": "history",
+      "mining_evidence_mode": "current_deny"
+    },
+    "edocument": {
+      "review_selection_mode": "q_global",
+      "q_single_subject_multi_object": false,
+      "compress_rejection_reviews": true,
+      "candidate_pool_mode": "m0_plus_q_search",
+      "completion_trace": true,
+      "review_queue": false,
+      "triage": {
+        "mode": "proposed",
+        "min_support": 4,
+        "min_batches": 2,
+        "min_subjects": 2,
+        "min_objects": 2,
+        "score_threshold": 0.75,
+        "weighting_mode": "ahp",
+        "entropy_lambda": 0.5,
+        "entropy_score_threshold": 0.5,
+        "warmup_batches": 3,
+        "weighted_score_threshold": 0.5,
+        "weight_lambda": 0.5,
+        "recalibration_interval": 0,
+        "ahp_consistency_threshold": 0.1,
+        "ahp_on_inconsistent": "raise",
+        "ahp_pairwise_matrix": [
+          [
+            1.0,
+            1.333333333333,
+            1.333333333333
+          ],
+          [
+            0.75,
+            1.0,
+            1.0
+          ],
+          [
+            0.75,
+            1.0,
+            1.0
+          ]
+        ],
+        "excluded_subject_attributes": [
+          "id",
+          "uid"
+        ],
+        "excluded_object_attributes": [
+          "id",
+          "rid"
+        ],
+        "group_max_age_batches": 20,
+        "max_emitted_ids": 200000
+      },
+      "candidate": {
+        "new_allow_evidence": false,
+        "retain_representations": false,
+        "scoring_mode": "ahp",
+        "entropy_lambda": 0.5,
+        "excluded_subject_attributes": [
+          "id",
+          "uid"
+        ],
+        "excluded_object_attributes": [
+          "id",
+          "rid"
+        ],
+        "require_both_sides": true,
+        "w_demand_coverage": 0.35,
+        "w_stability": 0.25,
+        "w_diversity": 0.15,
+        "w_support": 0.1,
+        "w_expansion_risk": -0.15,
+        "w_complexity": -0.05,
+        "condition_mode": "intersection",
+        "dominant_threshold": 0.8,
+        "drop_one_generalization": true,
+        "max_generalizations_per_rule": 8,
+        "max_generalizations_per_batch": 128,
+        "simplify_before_generalization": true,
+        "generalization_order": "forward",
+        "partition_seed_mode": "disabled",
+        "partition_max_per_source": 8,
+        "partition_max_per_batch": 128,
+        "partition_min_users": 2,
+        "weight_lambda": 0.5,
+        "warmup_batches": 3,
+        "recalibration_interval": 0,
+        "ahp_consistency_threshold": 0.1,
+        "ahp_on_inconsistent": "raise",
+        "ahp_pairwise_matrix": [
+          [
+            1.0,
+            2.333333333333,
+            3.5,
+            1.4,
+            2.333333333333
+          ],
+          [
+            0.428571428571,
+            1.0,
+            1.5,
+            0.6,
+            1.0
+          ],
+          [
+            0.285714285714,
+            0.666666666667,
+            1.0,
+            0.4,
+            0.666666666667
+          ],
+          [
+            0.714285714286,
+            1.666666666667,
+            2.5,
+            1.0,
+            1.666666666667
+          ],
+          [
+            0.428571428571,
+            1.0,
+            1.5,
+            0.6,
+            1.0
+          ]
+        ]
+      },
+      "biclique_min_support": 2,
+      "review_top_k": 10,
+      "review_mode": "oracle",
+      "maintenance_mode": "local",
+      "semantic_subsumption": true,
+      "compaction_exposure_threshold": 1.0,
+      "compaction_interval": 0,
+      "diagnostics": false,
+      "measure_memory": false,
+      "budget_aware_review": true,
+      "max_expansion_risk": 1.0,
+      "union_subsumption": true,
+      "extended_compaction": true,
+      "efficient_review": true,
+      "demand_graph_mode": "history",
+      "mining_evidence_mode": "current_deny"
+    }
+  },
+  "baseline_route": {
+    "university": "V",
+    "workforce": "QSW",
+    "edocument": "V"
+  },
+  "scope": "Synthetic additive-policy experiments on three fixed catalogues with a perfect simulated reviewer. Actual-feedback compression, exact baseline quality; not a production authorization service."
+}

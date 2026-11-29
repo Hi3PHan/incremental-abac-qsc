@@ -1,0 +1,18 @@
+{
+  "purpose": "External-style baseline: the v2 review rule (static AHP Top-K, one ranking per batch, no NewAllow refresh) on the same tapes, seeds and candidate pool as M0, paired with the existing M0/QSC cells of flow-noise-stress.",
+  "arm": "S0 = M0 profile with budget_aware_review=false. Same candidate pool (m0), same AHP weights, same risk limit, K=10 shortlist fixed at batch start. Nothing else changes.",
+  "v2_fidelity": "v2 src/incremental/review.py reviews candidates[:top_k] once and counts every shortlisted call, including empty NewAllow. The pinned static path does the same, except a shortlisted rule above the profile risk limit (University 0.95) is skipped without a call; Workforce/eDocument limit is 1.0.",
+  "seeds": [31138,31139,31140,31141,31142,31143,31144,31145,31146,31147,31148,31149],
+  "seed_note": "Seeds are reused on purpose so that S0 is paired with M0/QSC on identical tapes. S0 outcomes have not been seen and S0 has no tunable parameter.",
+  "domains": ["university","workforce","edocument"],
+  "strategies": ["tail","diverse","random"],
+  "scenarios": ["clean","symmetric_flip_5pct"],
+  "cells": 216,
+  "preflight": "Seed 31119 diverse, three domains, clean: config differs from the M0 preflight config only in budget_aware_review; same request hash; review order equals the first 10 ranked candidates minus risk-filtered ones in every batch; zero invalid permissions; feedback readback passes.",
+  "primary": "clean: QSC-S0 and M0-S0 for Full, Permission, actual feedback, review precision; RMST H3 computed as in flow-noise-stress/rmst.py.",
+  "secondary": "symmetric_flip_5pct: final invalid permissions, final precision, unsafe streams, Full; QSC-S0 and M0-S0.",
+  "statistics": "Mean 3 strategies in seed then mean 12 seeds; paired bootstrap 10000 by seed, RNG42.",
+  "reading_rule": "A direction is claimed only when the 95% CI excludes 0. Every stream is retained.",
+  "stopping": "All 216 cells once; no change after outcomes.",
+  "default_changed": false
+}

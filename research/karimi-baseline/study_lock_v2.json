@@ -1,0 +1,57 @@
+{
+  "source": {
+    "own": {
+      "analysis/analyze.py": "8599307926c4531334cf129609cd2b79868ec6e797663443cd0ffe049024b8ab",
+      "klog.py": "5da28ee411655711bfa1f979feb4c8a4718daf0d54b06e34915005f6ff791f64",
+      "run_study.py": "d797eeae9b088b53b0c6fca3b03e5c78245ca15e7791263cea1e98ab0ccac9ec",
+      "tests/test_klog.py": "70c20a63c9233e62ca3a5460fb9599ba82661847520b72b4ff76f82742e6d686",
+      "worker.py": "47eba5b050e6772af5136eeb0b8c04ad9cdcfb005e11d8e3a3cb3d496f5bfcac",
+      "design.json": "a222a97f564a499d32962ec8496208a8362d2a5b1c3eba9c64651629d76f0885"
+    },
+    "reused": {
+      "research/flow-noise-stress/worker.py": "3552c48e79f8ebbb13187f4e7e52a6106d7a6d778aa67b033902cb12f77ee27f",
+      "research/flow-end-to-end/semantics.py": "c6a3d7b88c4af1ad065c3351c999a92c528ef80268cdd23e784451686a9c19e4",
+      "research/qsc-feedback-stress/feedback.py": "a3d44dc025c0e84f872b1c130a8ba0659af7c486b683534857f4b58acbb52b77",
+      "research/qsc-feedback-stress/stress_review.py": "918b25d92e698159b28587e565fa108012ee5ba06d52247fbd3e40049dc90ddf",
+      "research/qsc-feedback-stress/stress_audit.py": "ffc9ae6627d97f86a838f2dfd3f56701b9a906f9dca97da827d6a51d003138d5"
+    },
+    "stored": {
+      "/home/hi3phan/Data/NCKH/reviews/qsc-integration-20261102/release_files.json": "ff08295a56573a5cb2c0c97e5d083118cdb90c32d3ba40b5f7541cf1453a042f",
+      "/home/hi3phan/Data/NCKH/reviews/flow-noise-stress-20261102/study_lock.json": "323e96c83230cca4160dd4b65e739df0284974ff3d310734dcca98b0682e0b17",
+      "/home/hi3phan/Data/NCKH/reviews/flow-noise-stress-20261102/stress_index.json": "67f1c5feb95d59fff50fd28f1a8a687d0a516ac82706936c6edb9da8aa786645",
+      "/home/hi3phan/Data/NCKH/reviews/static-topk-baseline-20261103/baseline_index.json": "17d2e9b86b3b9cdefec9435554deee1eadda619f293fd654377452f6552623c9"
+    }
+  },
+  "design_version": "2.0.1",
+  "phases": {
+    "pilot-v2": {
+      "seeds": [
+        31138,
+        31139,
+        31140
+      ],
+      "cells": 54
+    },
+    "full": {
+      "seeds": [
+        31138,
+        31139,
+        31140,
+        31141,
+        31142,
+        31143,
+        31144,
+        31145,
+        31146,
+        31147,
+        31148,
+        31149
+      ],
+      "cells": 216
+    }
+  },
+  "locked_at_utc": "2026-11-24T06:38:33.221532+00:00",
+  "locked_revision_outcomes_seen": false,
+  "previous_study_lock_sha256": "fe35cb36d69fa67a204e3ac89f0ef8ea6277b6ea4e210e8e88be0c56a9d70c3e",
+  "previous_attempt_lock_sha256": "288cb2eb54b1fe70b36f71481b93aa053322dee18d4e1db8e5c110d43951d7b1"
+}

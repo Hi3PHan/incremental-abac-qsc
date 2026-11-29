@@ -1,0 +1,59 @@
+version: 2
+entrypoint: experiments/run_research.py
+source_validation: experiments/validate_research_sources.py
+source_registries: [datasets/benchmark_sources/registry.json, datasets/benchmark_sources/research_registry.json]
+seeds: [101, 307, 809, 2027, 4093, 6151, 8209, 12289, 16381, 24593]
+resource_limits: {threads: 1, small_timeout_seconds: 1800, scaling_timeout_seconds: 3600, memory_gib: 16}
+evaluation:
+  batches: 8
+  change_batches: [3, 5, 7]
+  requests_per_batch: 1000
+  top_k: 10
+  ttl_batches: 2
+  graph_change_fraction: 0.05
+  completeness: [0.6, 0.7, 0.8, 0.9, 1.0]
+  scenario_pool: [unchanged, grant, revoke, edge_add, edge_remove, mixed]
+  abac_constraint_cap: null
+  abac_static_cap: null
+  oral_condition_path_length: 3
+  oral_constraint_path_total_length_including_id: 6
+  iyer_walk_length: 4
+  pattern_budget: 50000
+  pattern_budget_overflow: recorded_failure_without_truncation
+  review_oracle: simulated_full_delta_only_after_ranking
+  ewm_ahp: {lambda: 0.5, consistency_threshold: 0.1, warmup_batches: 3, complexity_penalty: inverse_one_plus_wsc}
+  scaling_unit: provided_population
+  source_populations_per_size: 5
+  randomized_algorithm_seeds_per_population: 3
+  confidence_interval: hierarchical_paired_bootstrap_95_percent
+campaign:
+  - name: pilot_quality
+    phase: pilot
+    tracks: [full_acl]
+  - name: pilot_dynamic
+    phase: pilot
+    tracks: [dynamic_supervised, dynamic_review]
+    ids: [legacy_university, legacy_healthcare, abac_lab_project-management, abac_lab_workforce, rebac_iyer_comparison_eWorkforce_10_0]
+  - name: full_quality
+    phase: full
+    tracks: [full_acl]
+  - name: full_logs
+    phase: full
+    tracks: [incomplete_logs]
+  - name: full_dynamic
+    phase: full
+    tracks: [dynamic_supervised, dynamic_review]
+  - name: robustness
+    phase: full
+    tracks: [robustness, dynamic_robustness]
+baseline_status:
+  xu_2015: author_code
+  xu_2014: author_code_uniform_distinct_permission_logs
+  greedy_2019: author_code_audited_build_fix
+  dtrm_2020: author_code_audited_sklearn_import
+  fs_sea_2019: author_code_audited_platform_build_seed_and_export_hooks
+  iyer_2019: reimplementation_schema_only_derived_graph_not_original_artifact
+  legacy_2_2: cap_ablation_in_strict_flow_not_identical_historical_flow
+  shang_2024: missing_verified_author_code_and_parameters_data_on_request
+  cna_2025: missing_verified_author_implementation_data_links_only_in_paper
+  batra_2025: semantic_audit_reference_not_a_measured_miner_baseline

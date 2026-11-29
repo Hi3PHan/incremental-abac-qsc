@@ -1,0 +1,105 @@
+version: 1
+status: planned_not_implemented
+runner_compatible: false
+date: '2026-10-04'
+baseline_commit: 7e380db
+design_document: docs/DTRM_INTEGRATION_PLAN_2026-10-04.md
+warning: Planning specification only; do not pass to run_research.py as an executable protocol.
+sources:
+  dtrm_paper: https://www3.cs.stonybrook.edu/~stoller/papers/sacmat2020.pdf
+  author_software: https://www3.cs.stonybrook.edu/~stoller/software/
+  incremental_maintenance: https://pmc.ncbi.nlm.nih.gov/articles/PMC8106942/
+  unknown_attributes: https://arxiv.org/abs/2008.08444
+cohort:
+  preserve_existing_results: true
+  new_algorithm_fingerprint_required: true
+  separate_implementation_checkout: true
+  ground_truth_allowed_in: [benchmark_generation, independent_evaluation, simulated_review_after_ranking]
+  ground_truth_forbidden_in: [feature_selection, tree_fitting, rule_selection, review_ranking, test_backend_selection]
+variants:
+  historical_author_dtrm:
+    current_method_id: author_dtrm
+    criterion: entropy
+    tie_breaker: stock_sklearn
+    claim: author_release_on_adapted_runtime
+  dtrm_paper_reimplementation:
+    criterion: gini
+    tie_breaker: [feature_wsc, canonical_feature_key]
+    output_language: ORAL2
+    claim: reimplementation_subject_to_fidelity_gates
+  dtrm_oral:
+    api: [fit, update, propose]
+    core: dtrm_paper_reimplementation
+    update_mode: update_affected_features_then_refit_affected_partition_trees
+  dtrm_abac_extension:
+    language: ABAC
+    evaluator: existing_validated_abac
+    claim: project_extension
+  dtrm_log_extension:
+    labels: confirmed_only
+    unknown_is_negative: false
+    insufficient_classes: retain_reviewed_policy_and_record_insufficient_supervision
+seeds:
+  sampling: [101, 307, 809, 2027, 4093, 6151, 8209, 12289, 16381, 24593]
+  configuration_audit: [101, 307, 809]
+  dynamic_pilot: [101]
+  stochastic_seeds_per_source_population: 3
+resources:
+  threads: 1
+  small_timeout_seconds: 1800
+  scaling_timeout_seconds: 3600
+  memory_gib: 16
+  simultaneous_timed_jobs: 1
+configuration_audit:
+  dataset_ids:
+    - rebac_oral_full_healthcare_5_0
+    - rebac_oral_full_university_5_0
+    - rebac_oral_full_project-management_5_0
+    - rebac_oral_full_eWorkforce_5_0
+    - rebac_iyer_comparison_eWorkforce_10_0
+  criteria: [entropy, gini]
+  tie_breakers: [stock_sklearn, feature_wsc_then_canonical_key]
+  predicted_jobs: 60
+  fixed_components: [feature_matrix, negation_elimination, merge_simplify]
+  report_feature_generation_separately: true
+dynamic_pilot:
+  abac_ids: [legacy_university, legacy_healthcare, abac_lab_project-management, abac_lab_workforce]
+  oral_ids: [rebac_oral_full_healthcare_5_0, rebac_iyer_comparison_eWorkforce_10_0]
+  backends: [bottomup, dtrm]
+  abac_scenarios: [unchanged, grant, revoke]
+  oral_scenarios: [unchanged, grant, revoke, edge_add, edge_remove, mixed]
+  supervised_arms: [recompute, incremental]
+  review_arms: [recompute, incremental, incremental_ewm, incremental_feedback, incremental_reuse, incremental_compact]
+  predicted_jobs: 384
+  batches: 8
+  change_batches: [3, 5, 7]
+  requests_per_batch: 1000
+  top_k: 10
+  ttl_batches: 2
+  edge_fraction: 0.05
+  ewm_ahp: {lambda: 0.5, consistency_ratio_max: 0.1}
+full_corpus:
+  abac_versions: 55
+  oral_full_models: 110
+  oral_iyer_comparison_models: 25
+  registries: [datasets/benchmark_sources/registry.json, datasets/benchmark_sources/research_registry.json]
+  log_completeness: [0.6, 0.7, 0.8, 0.9, 1.0]
+  expand_after: [fidelity_gate, api_gate, incremental_equivalence_gate, resource_pilot]
+  job_count: generate_after_configuration_freeze
+sensitivity:
+  top_k: [5, 20]
+  ttl_batches: [1, 4]
+  edge_fraction: [0.01, 0.10]
+  confirmed_negative_fraction: [0, 0.01, 0.05]
+  label_noise: [0.01, 0.05]
+  path_bounds: audited_baseline_plus_prespecified_longer_and_shorter_bounds
+  design: one_factor_at_a_time_before_selected_interactions
+acceptance:
+  full_acl: exact_permission_set_for_successfully_recovered_jobs
+  incremental: per_batch_permission_set_equals_recompute
+  review_noninferiority_mean_batch_f1_margin: 0.005
+  review_margin_status: proposed_to_freeze_before_confirmation_population
+  statistics: population_then_seed_paired_bootstrap_95_percent
+  failed_jobs: retained_in_denominators_and_reported_separately
+  wsc_comparison: same_language_at_equivalent_quality
+  evidence_artifacts: [feature_dictionary, tree, rules, per_batch_permission_fingerprint, proposals, review_trace, timing, peak_rss, errors]
