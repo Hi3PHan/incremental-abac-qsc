@@ -18,7 +18,7 @@
 </tr>
 <tr>
 <td>Execution</td>
-<td>One process per run, single-threaded BLAS and OpenMP (OMP_NUM_THREADS = OPENBLAS_NUM_THREADS = MKL_NUM_THREADS = 1), PYTHONHASHSEED = 0; independent runs in parallel processes</td>
+<td>One process per run, single-threaded BLAS and OpenMP (OMP_NUM_THREADS = OPENBLAS_NUM_THREADS = 1; the external baselines also set MKL_NUM_THREADS = 1), PYTHONHASHSEED = 0; independent runs in parallel processes</td>
 </tr>
 <tr>
 <td>K-LOG reimplementation</td>
