@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from .contract import (NATIVE_SHA256, dataset_path, execution_files, profile_config,
+from .contract import (BLAS_THREADS, NATIVE_SHA256, dataset_path, execution_files, profile_config,
                        read_json, checked_relative, sha_file, validate_spec, verify_runtime)
 
 
@@ -30,6 +30,7 @@ def run_experiment(*, dataset: str, seed: int, output: str | Path,
     # exclude cwd/user-site with -P/-s, and set the validated hash seed explicitly.
     env = {k: v for k, v in os.environ.items() if not k.startswith('PYTHON')}
     env.update(PYTHONHASHSEED='0', PYTHONDONTWRITEBYTECODE='1')
+    env.update({name: '1' for name in BLAS_THREADS})
     worker = Path(__file__).with_name('worker.py')
     try:
         result = subprocess.run(

@@ -15,8 +15,8 @@ import sys
 # Only our stdlib-only contract is loaded before selecting the pinned engine.
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from contract import (BUNDLE, NATIVE_SHA256, dataset_path, execution_files, profile_config,
-                      sha_file, validate_spec, verify_runtime)
+from contract import (BLAS_THREADS, BUNDLE, NATIVE_SHA256, dataset_path, execution_files,
+                      profile_config, sha_file, validate_spec, verify_runtime)
 
 
 def serial(value):
@@ -46,6 +46,9 @@ def run(args):
     if (os.environ.get('PYTHONHASHSEED') != '0' or sys.flags.hash_randomization != 0
             or not sys.flags.safe_path or not sys.flags.no_user_site):
         raise RuntimeError('QSC worker requires a fixed hash seed and isolated import paths')
+    if any(os.environ.get(name) != '1' for name in BLAS_THREADS):
+        raise RuntimeError('QSC worker requires single-threaded BLAS: set '
+                           'OPENBLAS_NUM_THREADS, OMP_NUM_THREADS and MKL_NUM_THREADS to 1')
     validate_spec(args.dataset, args.seed, args.strategy, args.profile)
     manifest = verify_runtime()
     source = dataset_path(args.dataset)

@@ -1,0 +1,8 @@
+{
+  "version": "qsc-v1",
+  "note": "Profile-level overrides applied on top of the per-dataset profiles in qsc_profiles_v1.json. Only keys that already exist in the dataset profile may be overridden.",
+  "overrides": {
+    "qsc": {"compress_rejection_reviews": true},
+    "baseline": {"compress_rejection_reviews": false}
+  }
+}

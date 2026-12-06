@@ -11,6 +11,32 @@ This is a **snapshot** of the authors' research code as it was used for the pape
 
 Scope: synthetic request logs on three fixed catalogues, a simulated reviewer that is exact unless noise is injected, insertion-only ground truth (no revocation). This is a benchmark, not a production authorization service.
 
+## How the workflow runs
+
+![One batch of the QSC workflow](docs/workflow.svg)
+
+Each request stream has 960 requests in 8 batches of 120. In every batch t the deployed policy P<sub>t</sub> goes through the seven steps above and becomes P<sub>t+1</sub>. The coordinating function is `process_batch` in `vendor/qsc_v1/src/incremental/pipeline.py`.
+
+| Step | Paper | Code (`vendor/qsc_v1/src/incremental/`) | In → out |
+|---|---|---|---|
+| 1. Evaluate policy | §4.1 | `scenario.generate_batch`, `split_decisions` (`pipeline.py`) | B<sub>t</sub>, P<sub>t</sub> → permitted and denied requests |
+| 2. Triage denials | §3.2, Eq. (2) | `DeniedDecisionTriage.process` (`triage.py`) | denied requests → records promoted to Π |
+| 3. Local bicliques | §4.2 | `graphs.upsert` (`demand_graph.py`), `bicliques.update` (`local_biclique.py`) | new edges of Π → biclique index updated in place |
+| 4. Outstanding demand | §3.1, Eq. (1) | `_active_demand_records` (`pipeline.py`) | Π, P<sub>t</sub> → D, the promoted requests P<sub>t</sub> still denies |
+| 5. Generate candidates | §4.3–4.4 | `generate_pool` (`scope_pool.py`) = `generate_candidates` (`candidates.py`) + Q-search `scope_search.generate` (`scope_search.py`) + deduplication, then `rank_candidates` | D → candidate pool C |
+| 6. Review | §4.5, Algorithm 1 | `oracle_review` (`review.py`), `choose_q` (`qreview_selection.py`), skip test in `rejection_memory.py` | C → approved rules ΔR<sub>t</sub>, at most K = 10 slots |
+| 7. Update and compact | §4.6 | `compact_semantically_subsumed` and `compact_extended` (`pipeline.py`, `compaction.py`) | P<sub>t</sub> ∪ ΔR<sub>t</sub> → P<sub>t+1</sub> |
+
+The three flows share steps 1–4 and 7 and differ only by configuration in steps 5 and 6:
+
+- **QSC**: Q-search adds candidates; each review slot recomputes n and d, chooses the candidate with the largest Q, and skips a query when an earlier rejection in the same batch already proves the candidate wrong. A skipped slot counts toward K but costs no query.
+- **M0** (`research/flow-noise-stress/worker.py`, method `M0`): no Q-search; each slot re-ranks by AHP and takes the first candidate; no skipping.
+- **S0** (`research/static-topk-baseline/worker.py`): as M0, but it reviews the AHP top 10 of the start of the batch in a fixed order without recomputation.
+
+### Which code produced the paper's numbers
+
+Every number in the paper comes from the pinned engine in `vendor/qsc_v1/`. The workers of S0, M0, QSC and K-LOG put `vendor/qsc_v1` first on the import path (`research/flow-noise-stress/worker.py`, which the S0 and K-LOG workers load), and `src/qsc` imports only that copy and checks it by hash. The older package in `src/incremental/` (used by `main.py` and `experiments/`) is the lab's earlier code: 13 of the 15 modules it shares with the engine differ, so it does not reproduce the paper.
+
 ## Folder map
 
 | Path | Contents |
@@ -18,6 +44,7 @@ Scope: synthetic request logs on three fixed catalogues, a simulated reviewer th
 | `vendor/qsc_v1/` | Pinned QSC v1 engine, byte-for-byte; every file is listed with its SHA-256 in `manifest.json`. Do not edit. |
 | `src/qsc/` | Launcher, API and CLI for QSC v1 (`python -m src.qsc`). It checks the engine, the profile registry and the catalogues by hash before importing the engine. |
 | `experiments/qsc_profiles_v1.json` | Fixed configuration of every flow per domain (Table S2 parameters, catalogue hashes, routing: QSW on Workforce, V elsewhere). |
+| `experiments/qsc_profile_overrides_v1.json` | The two launcher profiles: `qsc` (rejection-implied query skipping on) and `baseline` (off), applied on top of the per-domain configuration; pinned by hash in `src/qsc/contract.py`. |
 | `research/flow-noise-stress/` | Per-cell worker for M0 and QSC, clean and with injected reviewer errors (5% false reject, 5% symmetric flip, stale truth). Main seeds 31138–31149. |
 | `research/static-topk-baseline/` | Per-cell worker for S0 (static AHP Top-K review). |
 | `research/qsc-feedback-stress/`, `research/flow-end-to-end/` | Reviewer-noise adapter, independent semantics checker, and the M0/V/QSW/QSC end-to-end comparison. |
@@ -39,7 +66,7 @@ python3.12 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 ```
 
-All commands run from the repository root. The study code expects a fixed hash seed and single-threaded BLAS:
+All commands run from the repository root. The study code expects a fixed hash seed and single-threaded BLAS. `src/qsc` sets both for its worker and the worker refuses to start without them; the per-cell workers under `research/` read them from the shell:
 
 ```sh
 export PYTHONHASHSEED=0 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1

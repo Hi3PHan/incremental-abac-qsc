@@ -9,9 +9,12 @@ from pathlib import Path
 PROJECT = Path(__file__).resolve().parents[2]
 BUNDLE = PROJECT / 'vendor/qsc_v1'
 REGISTRY = PROJECT / 'experiments/qsc_profiles_v1.json'
+OVERRIDES = PROJECT / 'experiments/qsc_profile_overrides_v1.json'
+OVERRIDES_SHA256 = 'bc85b53a808cfa711ec2bd55cef17bc8098826f326b5dbfb69deb7b428016a0e'
 DATASETS = ('university', 'workforce', 'edocument')
 STRATEGIES = ('tail', 'diverse', 'random')
 PROFILES = ('qsc', 'baseline')
+BLAS_THREADS = ('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS')
 NATIVE_SHA256 = '0bdffd9eb82abc9ca804e4fd7c775a94c3d37fa1826b64f659e5fc699571ac1e'
 
 
@@ -53,6 +56,13 @@ def verify_runtime() -> dict:
     registry = read_json(REGISTRY)
     if registry.get('native_source_sha256') != NATIVE_SHA256:
         raise ValueError('QSC profile/native source versions differ')
+    if sha_file(OVERRIDES) != OVERRIDES_SHA256:
+        raise ValueError('QSC profile overrides checksum mismatch')
+    overrides = read_json(OVERRIDES)
+    if overrides.get('version') != 'qsc-v1':
+        raise ValueError('Unsupported QSC profile overrides version')
+    if set(overrides['overrides']) != set(PROFILES):
+        raise ValueError('QSC profile overrides differ from the supported profiles')
     return manifest
 
 
@@ -71,7 +81,11 @@ def profile_config(dataset: str, profile: str = 'qsc') -> dict:
     validate_spec(dataset, 0, 'tail', profile)
     verify_runtime()
     config = deepcopy(read_json(REGISTRY)['profiles'][dataset])
-    config['compress_rejection_reviews'] = profile == 'qsc'
+    overrides = read_json(OVERRIDES)['overrides'][profile]
+    for key, value in overrides.items():
+        if key not in config:
+            raise KeyError(f'Override key not in dataset profile: {key!r}')
+        config[key] = value
     return config
 
 
@@ -85,5 +99,5 @@ def dataset_path(dataset: str) -> Path:
 
 def execution_files() -> dict:
     paths = [*sorted((PROJECT / 'src/qsc').glob('*.py')),
-             PROJECT / 'experiments/run_qsc.py', REGISTRY, BUNDLE / 'manifest.json']
+             PROJECT / 'experiments/run_qsc.py', REGISTRY, OVERRIDES, BUNDLE / 'manifest.json']
     return {p.relative_to(PROJECT).as_posix(): sha_file(p) for p in paths}
