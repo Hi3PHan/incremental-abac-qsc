@@ -24,4 +24,3 @@ Every table value is read from the stored outputs of the study and rounded half 
 ## Full file
 
 - Word: [Supplementary\_Materials.docx](Supplementary_Materials.docx)
-- PDF: [Supplementary\_Materials.pdf](Supplementary_Materials.pdf)
