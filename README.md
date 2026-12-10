@@ -3,7 +3,7 @@
 Source code, configuration, benchmark policies and request streams for the paper
 
 > **Incremental Attribute-Based Access Control Policy Mining from Access Logs via Local Biclique Updates and Multi-Criteria Candidate Triage**
-> Duc-Hieu Nguyen, Van Phuc Nguyen, Phuong Nhung Vo and Van Hiep Phan
+> Duc-Hieu Nguyen, Van Hiep Phan, Phuong Nhung Vo and Van Phuc Nguyen
 
 The paper mines ABAC policy updates batch by batch from access logs. Its final flow, QSC, combines local biclique updates, multi-criteria (EWM-AHP) triage of candidate rules, demand-guided candidate search (Q-search), Q-review and compression of a simulated reviewer's rejections. It is compared with the original flow M0, the static Top-K review rule S0, and reimplementations of K-LOG (Karimi et al.) and a You-style decision-level classifier.
 

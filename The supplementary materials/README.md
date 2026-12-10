@@ -1,6 +1,6 @@
 # Supplementary Materials for: Incremental Attribute-Based Access Control Policy Mining from Access Logs via Local Biclique Updates and Multi-Criteria Candidate Triage
 
-Duc-Hieu Nguyen, Van Phuc Nguyen, Phuong Nhung Vo and Van Hiep Phan
+Duc-Hieu Nguyen, Van Hiep Phan, Phuong Nhung Vo and Van Phuc Nguyen
 
 Every table value is read from the stored outputs of the study and rounded half up. Main seeds are 31138–31149, hold-out strategies tail, diverse and random; S0, M0 and QSC are as in Section 5.2.
 

@@ -12,12 +12,12 @@ abstract: >-
 authors:
   - given-names: Duc-Hieu
     family-names: Nguyen
-  - given-names: Van Phuc
-    family-names: Nguyen
-  - given-names: Phuong Nhung
-    family-names: Vo
   - given-names: Van Hiep
     family-names: Phan
+  - given-names: Phuong Nhung
+    family-names: Vo
+  - given-names: Van Phuc
+    family-names: Nguyen
 version: 1.0.0
 license: MIT
 repository-code: "https://github.com/Hi3PHan/incremental-abac-qsc"
