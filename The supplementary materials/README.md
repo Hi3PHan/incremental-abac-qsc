@@ -16,7 +16,7 @@ Every table value is read from the stored outputs of the study and rounded half 
 - [Figure S1: per-configuration weight sensitivity](Figure_S1_weight_sensitivity.md)
 - [Table S6: full comparison with the decision-level classifiers](Table_S6_decision-level_classifiers.md)
 - [Figure S2: request decisions before and after policy updating](Figure_S2_request_decisions.md)
-- [Table S7: detailed results of the K-LOG baseline, its deviations from the original method and, as a sensitivity analysis, the results of the earlier per-operation K-LOG adapter and of the You-style classifiers without the P0 feature](Table_S7_K-LOG_baseline.md)
+- [Table S7: detailed results of the K-LOG baseline (including engine times), its deviations from the original method and, as a sensitivity analysis, the results of the earlier per-operation K-LOG adapter and of the You-style classifiers without the P0 feature](Table_S7_K-LOG_baseline.md)
 - [Table S8: detailed results and configuration of the Yin et al. baseline](Table_S8_Yin_baseline.md)
 - [Table S9: runs from an over-granting deployed policy](Table_S9_over-granting_deployed_policy.md)
 - [Note S1: design locks and deviations of the external baselines](Note_S1_design_locks.md)

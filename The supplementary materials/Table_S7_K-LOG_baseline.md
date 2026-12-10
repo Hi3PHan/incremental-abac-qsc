@@ -1,4 +1,4 @@
-# Table S7: detailed results of the K-LOG baseline, its deviations from the original method and, as a sensitivity analysis, the results of the earlier per-operation K-LOG adapter and of the You-style classifiers without the P0 feature
+# Table S7: detailed results of the K-LOG baseline (including engine times), its deviations from the original method and, as a sensitivity analysis, the results of the earlier per-operation K-LOG adapter and of the You-style classifiers without the P0 feature
 
 ## (a) Whole-log K-LOG adapter (main result, design 3.0.0): levels
 
