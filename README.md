@@ -113,7 +113,7 @@ Known limits of this snapshot (to be fixed in v1.1):
 
 ## Datasets
 
-`datasets/abac-datasets/` holds the three policies the paper uses, from ABAC Lab (manuscript reference [63]), with their provenance and licence notice in [`datasets/abac-datasets/README.md`](datasets/abac-datasets/README.md). The code refuses to run unless each file matches its SHA-256:
+`datasets/abac-datasets/` holds the three policies the paper uses, from ABAC Lab (manuscript reference [55]), with their provenance and licence notice in [`datasets/abac-datasets/README.md`](datasets/abac-datasets/README.md). The code refuses to run unless each file matches its SHA-256:
 
 | File | SHA-256 |
 |---|---|
