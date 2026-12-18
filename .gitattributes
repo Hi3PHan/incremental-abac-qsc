@@ -1,0 +1,3 @@
+# The code checks the catalogues by SHA-256 of their exact bytes (CRLF line endings).
+*.abac -text
+*.gz binary

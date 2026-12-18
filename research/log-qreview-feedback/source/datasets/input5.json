@@ -1,0 +1,94 @@
+{
+    "$schema": "https://abacsim.pythonanywhere.com/schema.json",
+    "subject_size": 20,
+    "object_size": 15,
+    "environment_size": 5,
+    "permit_rules_count": 5,
+    "deny_rules_count": 3,
+    "subject_attributes_count": 6,
+    "object_attributes_count": 5,
+    "environment_attributes_count": 4,
+    "subject_attributes_values": [
+        6,
+        5,
+        4,
+        3,
+        2,
+        3
+    ],
+    "object_attributes_values": [
+        4,
+        3,
+        2,
+        2,
+        3
+    ],
+    "environment_attributes_values": [
+        2,
+        2,
+        2,
+        1
+    ],
+    "subject_distributions": [
+        {
+            "distribution": "N",
+            "mean": 4,
+            "variance": 2
+        },
+        {
+            "distribution": "P",
+            "lambda": 4
+        },
+        {
+            "distribution": "U"
+        },
+        {
+            "distribution": "N",
+            "mean": 3,
+            "variance": 2
+        },
+        {
+            "distribution": "U"
+        },
+        {
+            "distribution": "P",
+            "lambda": 2
+        }
+    ],
+    "object_distributions": [
+        {
+            "distribution": "P",
+            "lambda": 3
+        },
+        {
+            "distribution": "N"
+        },
+        {
+            "distribution": "N"
+        },
+        {
+            "distribution": "P",
+            "lambda": 1
+        },
+        {
+            "distribution": "U"
+        }
+    ],
+    "environment_distributions": [
+        {
+            "distribution": "N",
+            "mean": 1,
+            "variance": 1
+        },
+        {
+            "distribution": "P",
+            "lambda": 2
+        },
+        {
+            "distribution": "U"
+        },
+        {
+            "distribution": "N"
+        }
+    ]
+}

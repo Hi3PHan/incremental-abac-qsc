@@ -1,0 +1,25 @@
+{
+  "purpose": "Compare original flow M0 with final flow QSC under imperfect feedback on unused seeds; also an independent clean replication of the end-to-end table. No tuning, no default change.",
+  "seeds": [31138,31139,31140,31141,31142,31143,31144,31145,31146,31147,31148,31149],
+  "domains": ["university","workforce","edocument"],
+  "strategies": ["tail","diverse","random"],
+  "methods": ["M0","QSC"],
+  "routing": "M0 config translated exactly as flow-end-to-end/worker.py. QSC compresses V in University/eDocument, QSW in Workforce.",
+  "scenarios": ["clean","false_reject_5pct","symmetric_flip_5pct","stale_truth_lag1batch"],
+  "scenario_note": "negative_feedback_lag2 excluded: M0 has no rejection memory, so the condition has no M0 arm to compare.",
+  "cells": 864,
+  "noise": "Reuses research/qsc-feedback-stress/feedback.py and stress_review.py unchanged: SHA256 coin keyed by seed, domain, batch, rule canonical key. Coin is per rule, so arms sharing a rule share its flip; arms proposing different rules see different flips.",
+  "preflight": "Adapter unit tests pass; six clean replays at seed 31119 diverse, three domains x M0/QSC, must match flow-end-to-end policy snapshots, final policy, review sequence and feedback counts before any new seed is generated.",
+  "readback": "Every cell replays feedback events against recomputed coins, validity and policy growth. QSC also passes stress_audit. Batch safety and targets are recomputed with the independent Cartesian evaluator from flow-end-to-end/semantics.py.",
+  "primary": {
+    "A_safety": "symmetric_flip_5pct: final and max-batch invalid permissions, policy precision, unsafe streams, invalid permissions per false approval, QSC minus M0.",
+    "B_recovery": "false_reject_5pct and symmetric_flip_5pct: Full and Permission QSC minus M0, and loss against the same method under clean.",
+    "C_memory_harm": "wrongly inferred valid proposals, QSC only, in every noisy scenario."
+  },
+  "secondary": "stale_truth_lag1batch outcomes; clean replication of Full, Permission, RP, feedback and zero invalid permissions.",
+  "statistics": "Mean 3 strategies in seed then mean 12 seeds; paired bootstrap 10000 by seed, RNG42. Invalid permissions are heavy tailed, so medians and stream counts are reported beside means.",
+  "reading_rule": "A direction is claimed only when the 95% CI excludes 0 in that domain. Full gained in a stream with invalid permissions is not read as quality; Full is always shown with safety. Every adverse stream is retained.",
+  "stopping": "All 864 cells once. No added seed block, noise rate, threshold or method change after outcomes.",
+  "scope": "Three fixed catalogues, synthetic additive logs, artificial 5% error process independent of rule size. Does not estimate human reviewer error, and a wide rule may be easier for a person to catch than this model assumes.",
+  "default_changed": false
+}

@@ -1,0 +1,207 @@
+{
+  "invalid_data": "fail closed; no replacement seeds; record every failure; no regeneration for poor learning",
+  "kind": "population_manifest",
+  "populations": [
+    {
+      "N": 5,
+      "density": 1,
+      "family": "eWorkforce",
+      "id": "ewf_train_small",
+      "odds": 1,
+      "role": "train",
+      "seed": 810001,
+      "shift": "small"
+    },
+    {
+      "N": 15,
+      "density": 1,
+      "family": "eWorkforce",
+      "id": "ewf_train_large",
+      "odds": 1,
+      "role": "train",
+      "seed": 810038,
+      "shift": "large"
+    },
+    {
+      "N": 10,
+      "density": 1,
+      "family": "eWorkforce",
+      "id": "ewf_validation_standard",
+      "odds": 1,
+      "role": "validation",
+      "seed": 810075,
+      "shift": "standard"
+    },
+    {
+      "N": 10,
+      "density": 0.5,
+      "family": "eWorkforce",
+      "id": "ewf_validation_sparse_low",
+      "odds": 0.5,
+      "role": "validation",
+      "seed": 810112,
+      "shift": "sparse_low"
+    },
+    {
+      "N": 10,
+      "density": 1.5,
+      "family": "eWorkforce",
+      "id": "ewf_validation_dense_high",
+      "odds": 2,
+      "role": "validation",
+      "seed": 810149,
+      "shift": "dense_high"
+    },
+    {
+      "N": 10,
+      "density": 1,
+      "family": "eWorkforce",
+      "id": "ewf_test_standard",
+      "odds": 1,
+      "role": "test",
+      "seed": 810186,
+      "shift": "standard"
+    },
+    {
+      "N": 10,
+      "density": 0.5,
+      "family": "eWorkforce",
+      "id": "ewf_test_sparse_low",
+      "odds": 0.5,
+      "role": "test",
+      "seed": 810223,
+      "shift": "sparse_low"
+    },
+    {
+      "N": 10,
+      "density": 1.5,
+      "family": "eWorkforce",
+      "id": "ewf_test_dense_high",
+      "odds": 2,
+      "role": "test",
+      "seed": 810260,
+      "shift": "dense_high"
+    },
+    {
+      "N": 5,
+      "density": 1,
+      "family": "eWorkforce",
+      "id": "ewf_test_small",
+      "odds": 1,
+      "role": "test",
+      "seed": 810297,
+      "shift": "small"
+    },
+    {
+      "N": 15,
+      "density": 1,
+      "family": "eWorkforce",
+      "id": "ewf_test_large",
+      "odds": 1,
+      "role": "test",
+      "seed": 810334,
+      "shift": "large"
+    },
+    {
+      "N": 75,
+      "density": 1,
+      "family": "e-doc",
+      "id": "edoc_train_small",
+      "odds": 1,
+      "role": "train",
+      "seed": 811001,
+      "shift": "small"
+    },
+    {
+      "N": 125,
+      "density": 1,
+      "family": "e-doc",
+      "id": "edoc_train_large",
+      "odds": 1,
+      "role": "train",
+      "seed": 811038,
+      "shift": "large"
+    },
+    {
+      "N": 100,
+      "density": 1,
+      "family": "e-doc",
+      "id": "edoc_validation_standard",
+      "odds": 1,
+      "role": "validation",
+      "seed": 811075,
+      "shift": "standard"
+    },
+    {
+      "N": 100,
+      "density": 0.5,
+      "family": "e-doc",
+      "id": "edoc_validation_sparse_low",
+      "odds": 0.5,
+      "role": "validation",
+      "seed": 811112,
+      "shift": "sparse_low"
+    },
+    {
+      "N": 100,
+      "density": 1.5,
+      "family": "e-doc",
+      "id": "edoc_validation_dense_high",
+      "odds": 2,
+      "role": "validation",
+      "seed": 811149,
+      "shift": "dense_high"
+    },
+    {
+      "N": 100,
+      "density": 1,
+      "family": "e-doc",
+      "id": "edoc_test_standard",
+      "odds": 1,
+      "role": "test",
+      "seed": 811186,
+      "shift": "standard"
+    },
+    {
+      "N": 100,
+      "density": 0.5,
+      "family": "e-doc",
+      "id": "edoc_test_sparse_low",
+      "odds": 0.5,
+      "role": "test",
+      "seed": 811223,
+      "shift": "sparse_low"
+    },
+    {
+      "N": 100,
+      "density": 1.5,
+      "family": "e-doc",
+      "id": "edoc_test_dense_high",
+      "odds": 2,
+      "role": "test",
+      "seed": 811260,
+      "shift": "dense_high"
+    },
+    {
+      "N": 75,
+      "density": 1,
+      "family": "e-doc",
+      "id": "edoc_test_small",
+      "odds": 1,
+      "role": "test",
+      "seed": 811297,
+      "shift": "small"
+    },
+    {
+      "N": 125,
+      "density": 1,
+      "family": "e-doc",
+      "id": "edoc_test_large",
+      "odds": 1,
+      "role": "test",
+      "seed": 811334,
+      "shift": "large"
+    }
+  ],
+  "version": 1
+}

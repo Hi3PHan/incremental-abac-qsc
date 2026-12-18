@@ -1,0 +1,24 @@
+dataset: datasets/abac-datasets/university.abac
+
+evolution:
+  total_batches: 8
+  requests_per_batch: 120
+  invalid_request_fraction: 0.35
+  unmet_focus_fraction: 0.65
+  seed: 42
+
+holdout_count: 2
+biclique_min_support: 2
+review_top_k: 10
+
+# Opt-in. Use relational_exact.yaml for the bounded exact branch.
+relational:
+  enabled: false
+
+triage:
+  mode: proposed
+  min_support: 4
+  min_batches: 2
+  min_subjects: 2
+  min_objects: 2
+  score_threshold: 0.75

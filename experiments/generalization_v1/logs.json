@@ -1,0 +1,65 @@
+{
+  "batch_size": 25,
+  "budgets": [
+    0,
+    50,
+    100,
+    200
+  ],
+  "evaluation_fraction": 0.05,
+  "evaluation_seed": 820003,
+  "held_fraction": 0.2,
+  "kind": "log_scenario",
+  "pool_fraction": 0.2,
+  "query_scenarios": [
+    "random_05",
+    "zipf_subject",
+    "zipf_resource",
+    "hidden_permit"
+  ],
+  "scenarios": [
+    {
+      "coverage": 0.01,
+      "id": "random_01"
+    },
+    {
+      "coverage": 0.05,
+      "id": "random_05"
+    },
+    {
+      "coverage": 0.2,
+      "id": "random_20"
+    },
+    {
+      "activity_endpoint": "subject",
+      "coverage": 0.05,
+      "id": "zipf_subject"
+    },
+    {
+      "activity_endpoint": "resource",
+      "coverage": 0.05,
+      "id": "zipf_resource"
+    },
+    {
+      "coverage": 0.05,
+      "held_endpoint": "subject",
+      "id": "unseen_subject"
+    },
+    {
+      "coverage": 0.05,
+      "held_endpoint": "resource",
+      "id": "unseen_resource"
+    },
+    {
+      "coverage": 0.05,
+      "hide_permit_fraction": 0.5,
+      "id": "hidden_permit"
+    }
+  ],
+  "strategies": [
+    "random",
+    "directed"
+  ],
+  "version": 1,
+  "zipf_exponent": 1.2
+}

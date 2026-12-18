@@ -1,0 +1,44 @@
+dataset: datasets/abac-datasets/university.abac
+
+evolution:
+  total_batches: 8
+  requests_per_batch: 120
+  invalid_request_fraction: 0.35
+  unmet_focus_fraction: 0.65
+  seed: 42
+
+holdout_count: 2
+biclique_min_support: 2
+review_top_k: 10
+
+triage:
+  mode: proposed
+  min_support: 4
+  min_batches: 2
+  min_subjects: 2
+  min_objects: 2
+  weighting_mode: ewm_ahp
+  weighted_score_threshold: 0.5
+  weight_lambda: 0.5
+  warmup_batches: 3
+  recalibration_interval: 0
+  ahp_consistency_threshold: 0.1
+  ahp_on_inconsistent: raise
+  ahp_pairwise_matrix:
+    - [1.0, 1.333333333333, 1.333333333333]
+    - [0.75, 1.0, 1.0]
+    - [0.75, 1.0, 1.0]
+
+candidate:
+  scoring_mode: ewm_ahp
+  weight_lambda: 0.5
+  warmup_batches: 3
+  recalibration_interval: 0
+  ahp_consistency_threshold: 0.1
+  ahp_on_inconsistent: raise
+  ahp_pairwise_matrix:
+    - [1.0, 2.333333333333, 3.5, 1.4, 2.333333333333]
+    - [0.428571428571, 1.0, 1.5, 0.6, 1.0]
+    - [0.285714285714, 0.666666666667, 1.0, 0.4, 0.666666666667]
+    - [0.714285714286, 1.666666666667, 2.5, 1.0, 1.666666666667]
+    - [0.428571428571, 1.0, 1.5, 0.6, 1.0]

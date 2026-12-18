@@ -1,0 +1,81 @@
+# Declarative research design. Not an input for run_incremental.py.
+version: 1
+status: historical_design_superseded
+superseded_by: experiments/research_protocol_v2.yaml
+source_registry: datasets/benchmark_sources/registry.json
+inventory: outputs/relational/benchmark_inventory_20261003/inventory.json
+
+papers:
+  primary_abac: https://www3.cs.stonybrook.edu/~stoller/papers/abac-mining-TDSC.pdf
+  incomplete_logs: https://www3.cs.stonybrook.edu/~stoller/papers/dbsec2014.pdf
+  labeled_authorizations: https://www.cs.albany.edu/~amir/papers/iyer2018sacmat.pdf
+  multihop_rebac: https://www3.cs.stonybrook.edu/~stoller/papers/sacmat2017.pdf
+
+datasets:
+  mandatory:
+    - legacy_ownership-membership-tenant
+    - legacy_university
+    - legacy_healthcare
+  abac_lab_additional:
+    - abac_lab_project-management
+    - abac_lab_workforce
+    - abac_lab_edocument
+  author_originals:
+    - xu_stoller_university
+    - xu_stoller_healthcare
+    - xu_stoller_project-management
+  scaling_group: xu_stoller_scale
+  scaling_sizes: [2, 4, 8]
+  source_populations_per_size: 5
+  auxiliary: [xu_stoller_online-video]
+  graph_microbenchmarks: supplementary_only
+  excluded_primary: [eHospital_numeric]
+
+required_gates:
+  - source_hash_and_raw_clause_census
+  - strict_author_syntax_adapter_with_set_condition_semantics
+  - independent_acl_evaluator_and_author_reference_agreement
+  - preserve_unremovable_attribute_metadata
+  - resolve_upstream_parenthesis_anomalies_in_a_logged_derivative
+  - reference_baseline_runtime_available
+  - whole_policy_evaluation_without_representability_filter
+  - no_silent_rule_or_dataset_skips
+  - stage_timing_separated_from_evaluation_and_oracle
+
+evaluation:
+  seeds: [101, 307, 809, 2027, 4093, 6151, 8209, 12289, 16381, 24593]
+  tracks:
+    full_acl:
+      input: complete_permission_relation_and_attributes
+      reference: xu_stoller_2015_author_implementation
+      truth_used_by_evaluation: true
+      oracle_review_cost_comparison_with_deny_track: false
+    incomplete_positive_logs:
+      input: observed_positive_operations_and_attributes
+      reference: xu_stoller_2014_logs_implementation
+      distinct_permission_completeness: [0.6, 0.7, 0.8, 0.9, 1.0]
+      unobserved_permissions_are_negative_labels: false
+    incremental_deny_extension:
+      input: deployed_policy_decisions_and_confirmed_feedback
+      protocol_origin: project_extension_not_a_paper_reproduction
+      batches: 8
+      requests_per_batch: 120
+      top_k: 10
+      feedback_ttl_batches: 2
+      target_pool: all_relational_rules_with_nonempty_permission_delta
+      filter_targets_by_miner_language: false
+      methods: [static, relational, relational_feedback, relational_feedback_reuse, relational_feedback_reuse_compact, relational_recompute]
+      paired_fixed_request_tape: true
+      no_change_control: true
+    multihop_rebac:
+      reference: oral_2017
+      source_requirement: authentic_class_model_and_object_references
+      flat_abac_files_are_multihop_evidence: false
+      status: separate_track_requires_author_object_models
+  abac_wsc_weights: [1, 1, 1, 1]
+  report_per_dataset_version_and_size: true
+  statistical_unit: paired_scenario_or_supplied_population_not_request
+  confidence_intervals: paired_bootstrap_by_seed_with_population_clustering_for_scaling
+  retain_partial_failed_timed_out_and_censored_runs: true
+  prereview_proposal_metrics: true
+  production_latency_claim_from_harness_wall_time: false

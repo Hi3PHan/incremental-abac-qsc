@@ -1,0 +1,31 @@
+{
+  "purpose": "Three follow-ups to the 27-configuration weight grid (14 Nov 2026), locked before any of their cells ran.",
+  "E1": {
+    "question": "Does a heavier triage support weight reduce QSC queries on fresh seeds, as seen on University in the grid scan (-6.7 to -7.8 queries, CTR unchanged)?",
+    "cells": "QSC x weights {ahp, dominant_triage_support, oat_triage_support_double} x 3 domains x seeds 31150-31161 x 3 strategies x clean = 324",
+    "primary": "University queries, config minus ahp; confirmed if the 95% CI excludes 0 with the same sign as in the scan and CTR does not fall (mean CTR change >= 0).",
+    "secondary": "Same quantities on Workforce and eDocument; PR and QAR."
+  },
+  "E2": {
+    "question": "Does weighting the demanded share more strongly in review selection, Q_gamma = d (d/n)^gamma / (1+WSC), raise QSC's approval rate without losing recovery? Exploratory: a method variant, not adopted without the advisor's approval.",
+    "cells": "QSC x gamma {2, 3} x 3 domains x seeds 31150-31161 x 3 strategies x clean = 216; control gamma = 1 is the E1 ahp cells on the same seeds and streams.",
+    "scope": "Only Q-review selection changes (qreview.PublicCandidate.q). The Q-search beam key, AHP weights and everything else are unchanged.",
+    "primary": "QAR, CTR, PR, queries: gamma minus 1, per domain.",
+    "reading_rule": "Exploratory; reported descriptively with CIs, no default changed."
+  },
+  "E3": {
+    "question": "Are the weight effects different when 5% of review decisions are flipped?",
+    "cells": "{M0, QSC} x weights {equal, ewm, dominant_candidate_reliability, dominant_triage_support} x 3 domains x seeds 31138-31149 x 3 strategies x symmetric_flip_5pct = 864, paired with the stored AHP symmetric_flip_5pct cells of flow-noise-stress-20261102 on identical streams and identical flip coins.",
+    "primary": "Config minus AHP under flips: CTR, PR, queries, QAR, final over-granted permissions (final_false)."
+  },
+  "seeds_fresh": [31150,31151,31152,31153,31154,31155,31156,31157,31158,31159,31160,31161],
+  "seeds_paired": [31138,31139,31140,31141,31142,31143,31144,31145,31146,31147,31148,31149],
+  "seed_note": "31150-31161 appear in no earlier study file (checked 14 Nov 2026). 31138-31149 are reused on purpose in E3 for pairing.",
+  "domains": ["university","workforce","edocument"],
+  "strategies": ["tail","diverse","random"],
+  "cells": 1404,
+  "preflight": "Seed 31119 diverse, three domains: E1/E3 configurations and gamma 2/3 on QSC; same request hash as the stored AHP preflight cell; clean cells grant no invalid permission; for gamma, every recorded review Q equals d (d/n)^gamma / (1+WSC) of its recorded counts.",
+  "statistics": "Mean of 3 strategies in seed then mean of 12 seeds; paired bootstrap 10000 by seed, RNG 42; multiplicity stated.",
+  "stopping": "All 1404 cells once; nothing added after outcomes.",
+  "default_changed": false
+}

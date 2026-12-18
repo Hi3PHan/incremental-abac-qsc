@@ -1,0 +1,97 @@
+{
+ "version": "3.0.0",
+ "purpose": "Re-run of KLOG-S and KLOG-Q with whole-log k and whole-log filter background (issue #27, decision #22.2b), on the same 108 main streams as design 2.0.1.",
+ "adapter": {
+  "positives": "All unique cumulative promoted demand permissions through the current batch, even if already covered by the current policy.",
+  "negatives": "All unique denials through the current batch, excluding any permission ever promoted through this batch and any already allowed by the batch-start policy.",
+  "encoding": "Same subject/object, id/uid/rid exclusions and attribute/value incidence bits as the template, using arbitrary-width integers. Decode single-valued attributes into categorical columns and use one dummy column per value of a multi-valued attribute. Missing is UNK. Same-range relation pairs use public catalogue ranges. Missing values do not establish a relation. No session attributes are available.",
+  "semantics": "Serialized canonical native handles map to exact catalogue permission sets. NewAllow is native cover minus the current policy union. Replay authorization, reviewer, policy updates and recovery and safety evaluation use that union. Ranking uses native WSC.",
+  "eligibility": "Count separately empty NewAllow, no intersection with outstanding demand, insufficient evidence cardinality, graph-evidence mismatches and the pinned 128-candidate cap. Count every mined rule and every rule evaluated in native semantics.",
+  "audit": "Limit the miner interface to observed arrays, actions, relation schema and fixed parameters. Reconstruct per-batch inputs from operational records and batch-start policy, and verify counts and SHA-256 fingerprints. Recompute every approved native rule over aligned Cartesian rows using the archived catalogue, compare with deployed permissions, and replay the union and operational decisions. Truth is used only by the pinned reviewer and evaluator."
+ },
+ "arms": {
+  "KLOG-S": "Replace the native proposal generator by K-LOG, with singleton policy quality Q from §3.3 computed on the full observed training log. Canonical mined rule key breaks ties. Review the first 10 in this order using the pinned S0 profile and its risk gate.",
+  "KLOG-Q": "Replace the combined M0 + Q-search pool by the same K-LOG generation procedure. Keep the domain's pinned QSC profile, Q-review and rejection-implied skipping."
+ },
+ "miner_parameters": {
+  "k_min": 10,
+  "k_max": 20,
+  "initialization": "cao",
+  "seed": 0,
+  "max_iter": 100,
+  "positive_attribute": 0.25,
+  "negative_attribute": 0.25,
+  "positive_relation": 0.25,
+  "negative_relation": 0.25,
+  "similarity": 0.5
+ },
+ "miner_parameter_notes": {
+  "k": "Inclusive §5.2 range, choose maximal training-record silhouette, ties to the smaller k. Retain only feasible k and use one cluster per distinct pattern if the log is too small for the range.",
+  "initialization": "§5.2 Cao is deterministic (one fit per k). Huang simple matching is used for assignment and silhouette. A frequency-based Huang initializer is implemented but disabled.",
+  "max_iter": "Fixed K-modes implementation limit of 100 assignment/update rounds, deterministic category and index ties.",
+  "thresholds": "§5.2 reports 0.2–0.3, with no single default. All four thresholds remain fixed at 0.25, as in the first pilot, without tuning or cross-validation.",
+  "quality": "§3.3 alpha=0.5, unit weights for attributes and relations, no operation term in WSC. WSCmax uses distinct positive patterns per operation, with a denominator floor of 1 and nonnegative reduction. An empty class gives a zero hit rate.",
+  "refinement": "Extract patterns per operation using that operation's observed positive and negative records as the shared frequency background. Use signed filters and relations, Jaccard >0.5, and stop FN/FP refinement rounds at the first non-improvement of observed-log policy quality."
+ },
+ "candidate_cap": 128,
+ "review_top_k": 10,
+ "datasets": [
+  "university",
+  "workforce",
+  "edocument"
+ ],
+ "strategies": [
+  "tail",
+  "diverse",
+  "random"
+ ],
+ "scenario": "clean",
+ "phases": {
+  "full": {
+   "seeds": [
+    31138,
+    31139,
+    31140,
+    31141,
+    31142,
+    31143,
+    31144,
+    31145,
+    31146,
+    31147,
+    31148,
+    31149
+   ],
+   "cells": 216
+  }
+ },
+ "paired_arms": [
+  "S0",
+  "M0",
+  "QSC"
+ ],
+ "pairing": "Require the request SHA-256 to equal each of the three stored clean cells for the same domain, seed and strategy. Verify the effective profile against S0 (KLOG-S) or QSC (KLOG-Q).",
+ "metrics": {
+  "CTR": "full_recovery, fraction of hold-out change targets completely recovered",
+  "PR": "permission_recovery, fraction of target permission union recovered",
+  "queries": "actual_feedback, actual reviewer queries per stream",
+  "QAR": "review_precision, approved divided by actual queries (zero if none)",
+  "OGP": "final_false, count of over-granted permissions in the final state",
+  "wall": "wall_seconds, worker wall time including trace and audits; engine_wall_seconds also reported to match stored baselines"
+ },
+ "aggregation": "Per domain and arm, average all three strategies within each complete seed then aggregate seeds. Paired contrasts subtract KLOG-S and KLOG-Q from QSC for CTR, PR and queries. Exclude a seed from a contrast if any of its three strategy pairs lacks a completed cell.",
+ "bootstrap": {
+  "resamples": 10000,
+  "rng_seed": 42,
+  "ci": [
+   0.025,
+   0.975
+  ],
+  "tie_tolerance": 1e-12
+ },
+ "timeout_seconds_per_cell": 1800,
+ "batch_scope": "Eight batches and 120 requests per batch as in the stored protocol.",
+ "version_change": "K-LOG variant \"whole-log\" (fix/klog_whole.py): one clustering per phase over the pooled rows of all operations with k in [10,20] by silhouette, and Algorithm 1-2 frequency differences against all rows of the accumulated log. Thresholds stay 0.25 without cross-validation. Adapter, review, audit and aggregation are design 2.0.1 unchanged.",
+ "qsc_rerun": false,
+ "stored_references": "QSC, M0 and S0 cells are read from the stored indices (absolute paths under /home/hi3phan/Data/NCKH/reviews); never re-run."
+}

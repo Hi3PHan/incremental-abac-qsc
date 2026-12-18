@@ -1,0 +1,11 @@
+# Pinned to the interpreter used for the proof run (Python 3.12.14).
+# Third-party packages imported by the code of the paper's flows and baselines.
+numpy==2.2.6
+networkx==3.4.2
+PyYAML==6.0.3
+pandas==2.2.3
+scipy==1.15.3
+scikit-learn==1.6.1
+matplotlib==3.10.0
+# Not installed in that interpreter and not needed by the paper's flows; imported only by
+# older experiments, tests and upstream pilots: pytest, psutil, torch, fcapy, baycomp.

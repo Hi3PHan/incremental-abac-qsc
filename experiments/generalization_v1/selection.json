@@ -1,0 +1,50 @@
+{
+  "configuration_order": [
+    "none_0_raw",
+    "none_0_simplified",
+    "random_50_raw",
+    "random_50_simplified",
+    "random_100_raw",
+    "random_100_simplified",
+    "random_200_raw",
+    "random_200_simplified",
+    "directed_50_raw",
+    "directed_50_simplified",
+    "directed_100_raw",
+    "directed_100_simplified",
+    "directed_200_raw",
+    "directed_200_simplified"
+  ],
+  "confirmation": "selected configurations; when none qualifies, evaluate predeclared none_0_raw and none_0_simplified as diagnostics only",
+  "failed_gate": "kh\u00f4ng \u0111\u1ea1t ng\u01b0\u1ee1ng; never relax thresholds",
+  "gate": "every seed on every validation population",
+  "kind": "selection_protocol",
+  "learner_config": {
+    "beam_width": 24,
+    "constraint_limit": 6,
+    "max_atoms": 8,
+    "max_expansions": 200000,
+    "max_features": 20000,
+    "path_limit": 3
+  },
+  "precision_thresholds": [
+    0.9,
+    0.95,
+    0.99
+  ],
+  "recall_min": 0.9,
+  "seeds": [
+    830003,
+    830011,
+    830023,
+    830041,
+    830051
+  ],
+  "simplification_budget": 10000,
+  "tie_break": [
+    "mean train WSC over five seeds",
+    "mean fit seconds",
+    "fixed configuration order"
+  ],
+  "version": 1
+}

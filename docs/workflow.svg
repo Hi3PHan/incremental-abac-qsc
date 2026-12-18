@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 470" role="img" aria-label="One batch of the QSC workflow: seven steps from policy evaluation to compaction; the new policy feeds the next batch. Steps 5 and 6 differ between QSC, M0 and S0.">
+  <title>One batch of the QSC workflow</title>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#121212"/></marker>
+  </defs>
+  <rect width="1000" height="470" fill="#ffffff"/>
+  <g font-family="Inter, Helvetica, Arial, sans-serif" fill="#121212">
+    <!-- row 1: steps 1-4, left to right -->
+    <g stroke="#121212" stroke-width="1.2" fill="#ffffff">
+      <rect x="50" y="30" width="200" height="110"/><rect x="290" y="30" width="200" height="110"/>
+      <rect x="530" y="30" width="200" height="110"/><rect x="770" y="30" width="200" height="110"/>
+      <rect x="290" y="220" width="200" height="110"/>
+      <rect x="770" y="220" width="200" height="110"/>
+    </g>
+    <rect x="530" y="220" width="200" height="110" fill="#e3ecf0" stroke="#e3120b" stroke-width="2.5"/>
+    <rect x="770" y="220" width="200" height="110" fill="#e3ecf0" stroke="#e3120b" stroke-width="2.5"/>
+    <g font-size="13" fill="#555">
+      <text x="64" y="56">1 · §4.1</text><text x="304" y="56">2 · §3.2, Eq. 2</text>
+      <text x="544" y="56">3 · §4.2</text><text x="784" y="56">4 · §3.1, Eq. 1</text>
+      <text x="784" y="246">5 · §4.3–4.4</text><text x="544" y="246">6 · §4.5, Alg. 1</text>
+      <text x="304" y="246">7 · §4.6</text>
+    </g>
+    <g font-size="17" font-weight="600">
+      <text x="64" y="84">Evaluate policy</text><text x="304" y="84">Triage denials</text>
+      <text x="544" y="84">Local bicliques</text><text x="784" y="84">Outstanding demand D</text>
+      <text x="784" y="274">Generate candidates</text><text x="544" y="274">Review (K = 10)</text>
+      <text x="304" y="274">Update and compact</text>
+    </g>
+    <g font-size="12.5" fill="#2e6f8e">
+      <text x="64" y="110">P_t on batch B_t:</text><text x="64" y="127">permitted / denied</text>
+      <text x="304" y="110">AHP-scored groups;</text><text x="304" y="127">promoted records → Π</text>
+      <text x="544" y="110">demand graphs updated</text><text x="544" y="127">in place</text>
+      <text x="784" y="110">promoted requests that</text><text x="784" y="127">P_t still denies</text>
+      <text x="784" y="300">bicliques + Q-search,</text><text x="784" y="317">dedup, AHP rank → C</text>
+      <text x="544" y="300">pick max Q per slot;</text><text x="544" y="317">skip implied rejections</text>
+      <text x="304" y="300">P_t ∪ ΔR_t, remove</text><text x="304" y="317">subsumed rules → P_t+1</text>
+    </g>
+    <!-- arrows -->
+    <g stroke="#121212" stroke-width="1.5" fill="none" marker-end="url(#ar)">
+      <line x1="250" y1="85" x2="284" y2="85"/><line x1="490" y1="85" x2="524" y2="85"/>
+      <line x1="730" y1="85" x2="764" y2="85"/>
+      <line x1="870" y1="140" x2="870" y2="214"/>
+      <line x1="770" y1="275" x2="736" y2="275"/><line x1="530" y1="275" x2="496" y2="275"/>
+      <path d="M290 275 L22 275 L22 85 L44 85" stroke-dasharray="5 4"/>
+    </g>
+    <text x="12" y="180" font-size="12" transform="rotate(-90 12 180)" text-anchor="middle">P_t+1 → batch t+1</text>
+    <!-- flow differences -->
+    <text x="50" y="378" font-size="14" font-weight="600">Red boxes are the only steps that differ between flows; steps 1–4 and 7 are shared.</text>
+    <g font-size="13">
+      <text x="50" y="404"><tspan font-weight="600">QSC</tspan>   step 5: bicliques + Q-search · step 6: recompute n, d each slot, choose max Q, skip proven rejections</text>
+      <text x="50" y="426"><tspan font-weight="600">M0</tspan>     step 5: bicliques only · step 6: re-rank by AHP each slot, take the first, no skipping</text>
+      <text x="50" y="448"><tspan font-weight="600">S0</tspan>     step 5: bicliques only · step 6: the batch-start AHP top 10 in a fixed order, no recomputation</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,7 @@
+{
+  "base_commit": "0ff54e5972a165156c4f8a567e42215f725f7625",
+  "base_source_sha256": "42886812144e55a20d6e4cf5c72bbf254095456fcf119271c570013dfaef9a4c",
+  "archive_sha256": "55ec341539215efe66dad54bf582a5a8187d3942785095174c7b8c08cede3ebd",
+  "archive_path": "reviews/seed-repair-20261019/results/source_snapshots/42886812144e55a20d6e4cf5c72bbf254095456fcf119271c570013dfaef9a4c.zip",
+  "isolation": "Independent log source; shared JSON/ReBAC implementation untouched"
+}

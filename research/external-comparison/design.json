@@ -1,0 +1,45 @@
+{
+  "purpose": "Compare the published author Xu-Stoller TDSC 2015 ACL miner, adapted to propose policy extensions from cumulative demand evidence, against existing QSC results on identical tapes and whole-NewAllow reviewer.",
+  "seeds": [
+    31138,
+    31139,
+    31140,
+    31141,
+    31142
+  ],
+  "seed_note": "First five seeds of the existing clean confirmation cohort, selected before any external-miner result on these seeds. Five seeds rather than twelve limits the cost of repeated offline mining. Reuse is deliberate for pairing; this is an external-comparator extension, not a new independent confirmation cohort.",
+  "domains": [
+    "university",
+    "workforce",
+    "edocument"
+  ],
+  "strategies": [
+    "tail",
+    "diverse",
+    "random"
+  ],
+  "method": "XS-ACL-AHP",
+  "cells": 45,
+  "preflight": "Seed 31119, diverse, three domains. Original DBSec 2014 log release completed University and Workforce but timed out after 180 seconds at eDocument batch index 5. Before the main lock, select the separate original TDSC 2015 ACL release for all domains, with its unchanged no-noise settings. Preserve the incomplete log-miner trial and do not score its timeout as recovery failure. Compile unchanged author algo/util sources with an I/O bridge. Native semantics checked independently for every proposal; reviewer growth replayed.",
+  "input": "Same 960-request tape, 8 batches of 120, initial policy, time-indexed truth, two requested heldouts, holdout seed=seed+50000. Unmodified pinned denied-event triage. All cumulative promoted denied events, including those already covered after an approval, become positive proposal evidence for the offline miner. No truth labels or target rules sent to Java; the catalogue file contains attributes only.",
+  "author_settings": "Unmodified TDSC 2015 ABACMiner.mineABACPolicy(config,false,0,false,true,0,0.0,true), the release standard QRUL/no-noise path (also used by the existing ResearchAbacBridge). Cumulative promoted demand triples form a pseudo-ACL; unobserved triples are implicitly unauthorized by this ACL learner. This is a conservative closed-world transfer from incomplete positive evidence, not the log-mining algorithm and not ground-truth ACL access. Event frequencies are used by review features, not the ACL miner. Native set predicates, identity predicates and relationships are retained as indivisible review proposals.",
+  "parser_mapping": "The release text parser interprets an empty set as a singleton empty-string token. The bridge removes this token and rebuilds set domains before mining. No algorithm source changes. Every native proposal is then checked against original catalogue values.",
+  "review": "Exact pinned oracle_review, dynamic AHP rank_candidates, budget_aware=true, K=10 actual questions per batch, same profile risk limits. Independent reviewer replay and safety check every batch. QSC comparison uses up to 10 nominal positions and may skip questions implied by rejection, without refill.",
+  "features": "Candidate coverage, reliability, event support, batch stability and subject/object diversity computed from public residual promoted evidence; source native WSC used as score divisor. Canonical ties use sorted native JSON. Re-mining does not use current policy syntax. Structural compaction is omitted for native-language handles: all measured decisions and scores depend on the retained semantic union, not its decomposition; final WSC is not compared.",
+  "resources": "Java Xmx2g, timeout 180 seconds per mining batch; overall timeout 1800 seconds per stream. A timeout is a failed external cell, not zero recovery or a successful inferior result. Retain failures and do not silently drop them from a complete-cohort table.",
+  "primary": [
+    "full_recovery",
+    "permission_recovery",
+    "actual_feedback"
+  ],
+  "secondary": [
+    "review_precision",
+    "actual_approved",
+    "final_false",
+    "max_false"
+  ],
+  "statistics": "Mean over three holdout strategies within each seed, then over five seeds. Paired QSC-minus-XS bootstrap 10000 resamples of seed means, RNG42, percentile 95% interval. Small n=5 limits inference; report each seed and no claim of general superiority.",
+  "stopping": "All 45 fixed cells once after preflight. No tuning, no seed replacement, no extra threshold or trial block after outcomes. If a domain has failures, report feasibility and individual completed cells; do not present a full paired estimate for that domain.",
+  "default_changed": false,
+  "scope": "This external baseline tests an available published ACL learner transferred to the recovery task. Its closed-world assumption can limit extrapolation. It is not a state-of-the-art sparse-log benchmark, and cannot establish superiority over the 2014 log miner or Rhapsody."
+}

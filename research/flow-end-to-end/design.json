@@ -1,0 +1,18 @@
+{
+  "purpose": "Conditional safety audit then matched full-pipeline comparison; no tuning/adoption",
+  "safety_opening_gate": "All existing M0/V/QSW final and eight batch policies have zero unauthorized permissions and preserve P0; any excess halts next stage",
+  "cohort": "12 previously evaluated seeds 31119..31130, not a fresh independent confirmation",
+  "domains": ["university", "workforce", "edocument"],
+  "strategies": ["tail", "diverse", "random"],
+  "profiles": ["M0", "V", "QSW", "QSC"],
+  "routing": "QSW aliases V outside Workforce; QSC compresses V in University/eDocument, QSW in Workforce; F1 excluded",
+  "physical_quality_cells": 360,
+  "new_quality_cells": 144,
+  "cached_quality_cells": 216,
+  "preflight": "Nine exact legacy replays: three domains M0/V seed31035 tail plus Workforce M0/V/QSW seed31059 diverse; compare policy snapshots, review order, input hash, configurations",
+  "quality_safety_gate": "zero unauthorized permissions at every snapshot in every stream, P0 preserved; any error stops timing",
+  "timing": {"serial": true, "seeds": [31119,31124,31130], "strategies": ["tail","diverse","random"], "profiles": ["M0","QSC"], "repetitions": 3, "measured_runs": 162, "warmups": 6, "order": "within input/repeat alternate M0/QSC, deterministic; no concurrent experiments", "scope": "engine.run wall and process CPU, input generation and initialization reported separately; oracle/evaluation inside engine; export, independent audit and process startup excluded", "instrumentation": "completion_trace false equally for M0/QSC; assert policy and feedback equal quality executions"},
+  "statistics": "mean 3 strategies per seed then mean12; paired bootstrap10000 seed clusters RNG42; timing reduce repeats then mean strategies within each of three timing seeds before ratios; report all stream regressions",
+  "decision": "Safety non-negotiable. Report Full, Permission, RP with approval/feedback counts, WSC, CPU/wall and tradeoffs; no posthoc method or threshold changes",
+  "frozen_runtime": "QSC v1 pinned vendor unchanged; translate historical M0/V configs only; defaults unchanged"
+}

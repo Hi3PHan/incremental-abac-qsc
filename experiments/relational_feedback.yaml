@@ -1,0 +1,32 @@
+dataset: datasets/abac-datasets/university.abac
+evolution:
+  total_batches: 8
+  requests_per_batch: 120
+  invalid_request_fraction: 0.35
+  unmet_focus_fraction: 0.65
+  seed: 19
+  fixed_request_tape: true
+holdout_count: 2
+holdout_scope: relational
+require_nonredundant_holdouts: true
+review_top_k: 10
+review_order: score
+counterexample_feedback: true
+feedback_ttl_batches: 2
+relational:
+  enabled: true
+  mode: exact
+  update_strategy: incremental
+  operators: [eq, contains, elem_of]
+  max_constraints: 2
+  max_static_conditions: 2
+  min_permission_support: 4
+  min_batches: 2
+  min_subjects: 2
+  min_objects: 2
+  min_witness_values: 2
+candidate:
+  scoring_mode: ewm_ahp
+  require_both_sides: true
+triage:
+  mode: proposed

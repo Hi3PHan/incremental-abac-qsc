@@ -1,0 +1,32 @@
+{
+  "purpose": "Locked You-style graph-feature online decision baseline; no tuning on these 108 streams.",
+  "paper": "https://doi.org/10.1007/s11280-022-01076-5",
+  "domains": ["university", "workforce", "edocument"],
+  "seeds": [31138,31139,31140,31141,31142,31143,31144,31145,31146,31147,31148,31149],
+  "strategies": ["tail", "diverse", "random"],
+  "streams": 108,
+  "flows": ["RF", "SGD", "S0", "M0", "QSC"],
+  "stream": {"total_batches": 8, "requests_per_batch": 120, "holdout_count": 2, "holdout_seed_offset": 50000},
+  "warmup": {"requests": 120, "seed_offset": 70000, "rng": "numpy.default_rng", "replacement": true, "order": "sorted subject, object, action Cartesian product", "labels": "P0 only"},
+  "graph": {
+    "directed": false,
+    "edges": "entity to each atomic non-ID attribute value; attribute nodes keyed by (attribute name, typed value), shared across subject/object sides",
+    "excluded_attributes": ["uid", "rid", "id"],
+    "pagerank": {"alpha": 0.85, "max_iter": 1000, "tol": 1e-8, "weight": null},
+    "community": {"preferred": "louvain_communities", "fallback": "greedy_modularity_communities only if Louvain unavailable", "seed": 0, "resolution": 1.0, "threshold": 1e-7, "weight": null},
+    "features": ["subject PageRank", "object PageRank", "subject degree", "object degree", "common attribute-value neighbours", "degree product", "community equality"]
+  },
+  "encoding": {
+    "categorical": "side-specific one/multi-hot atomic attribute values; one-hot operation; missing/empty attributes contribute no token",
+    "topological_scaling": "divide each of seven columns by its maximum over all catalog subject/object pairs (zero maxima replaced by 1)",
+    "dtype": "float64 sparse CSR",
+    "fit_on": "catalog only, no label or observed-request-dependent preprocessing"
+  },
+  "RF": {"bootstrap": true, "ccp_alpha": 0.0, "class_weight": "balanced", "criterion": "gini", "max_depth": null, "max_features": "sqrt", "max_leaf_nodes": null, "max_samples": null, "min_impurity_decrease": 0.0, "min_samples_leaf": 1, "min_samples_split": 2, "min_weight_fraction_leaf": 0.0, "monotonic_cst": null, "n_estimators": 200, "n_jobs": 1, "oob_score": false, "random_state": 0, "verbose": 0, "warm_start": false},
+  "SGD": {"alpha": 0.0001, "average": false, "class_weight": null, "early_stopping": false, "epsilon": 0.1, "eta0": 0.0, "fit_intercept": true, "l1_ratio": 0.15, "learning_rate": "optimal", "loss": "log_loss", "max_iter": 1000, "n_iter_no_change": 5, "n_jobs": null, "penalty": "l2", "power_t": 0.5, "random_state": 0, "shuffle": true, "tol": 0.001, "validation_fraction": 0.1, "verbose": 0, "warm_start": false},
+  "online": {"predict_then_reveal": true, "RF_update": "fresh fit on all labels so far, including after batch 7", "SGD_update": "one partial_fit per warmup/batch; classes=[0,1]; sample weight n/(number of present classes * class count) within that update", "single_class": "RF native one-class fit; SGD still partial_fit but predict the sole cumulative class until both observed", "labels_per_classifier": 1080, "threshold": "classifier.predict default (no calibration)"},
+  "evaluation": {"positive": "permit", "aggregate_start_batch": 2, "aggregate": "pool 720 requests of batches 2..7 per stream", "zero_division": 0, "delta": "union of the two QSC evaluation-reference target delta sets", "final_truth_batch": 7, "flow_final_policy": "final_policy.json, checked against snapshot[7]", "cost": "classifier label count or stored actual_feedback reviewer-query count; distinct units"},
+  "statistics": {"strategy_aggregation": "mean of three strategies within seed", "seed_aggregation": "mean of twelve seeds", "bootstrap_samples": 10000, "rng_seed": 42, "confidence": 0.95, "paired_reference": "QSC", "multiplicity": "descriptive unadjusted intervals for every metric; no confirmatory claim"},
+  "execution": {"max_processes": 12, "grid_chunk_size": 16384, "threads": 1, "python_flags": ["-P", "-s", "-B"], "PYTHONHASHSEED": "0", "versions": {"networkx": "3.4.2", "sklearn": "1.6.1", "numpy": "2.2.6", "scipy": "1.15.3"}},
+  "stopping": "All 108 streams once; both classifiers and three stored flows; hard fail on any stream, request, truth, logged-decision, or lock mismatch."
+}

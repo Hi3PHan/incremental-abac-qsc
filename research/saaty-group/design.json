@@ -1,0 +1,15 @@
+{
+  "purpose": "Group Saaty matrices elicited from three author raters (15 Nov 2026), aggregated by element-wise geometric mean (AIJ); locked before any cell ran.",
+  "question": "Do M0 and QSC results, and the QSC - M0 gaps, change when the original ratio-derived AHP matrices are replaced by the elicited group matrices?",
+  "cells": "{M0, QSC} x 3 domains x seeds 31138-31149 x 3 strategies x clean = 216, paired with the stored AHP clean cells of flow-noise-stress-20261102 on identical streams.",
+  "matrices": "reviews/saaty-elicitation-20261114/group_matrices.json (triage CR 0.0009, candidate CR 0.0059; hash in study_lock.json)",
+  "primary": "Group minus AHP: CTR, PR, queries, QAR, per domain and method; and QSC - M0 gaps under group weights.",
+  "seeds_paired": [31138,31139,31140,31141,31142,31143,31144,31145,31146,31147,31148,31149],
+  "domains": ["university","workforce","edocument"],
+  "strategies": ["tail","diverse","random"],
+  "cells": 216,
+  "preflight": "Seed 31119 diverse, three domains, QSC: same request hash as the stored AHP preflight cell; no invalid permission granted.",
+  "statistics": "Mean of 3 strategies in seed then mean of 12 seeds; paired bootstrap 10000 by seed, RNG 42.",
+  "stopping": "All 216 cells once; nothing added after outcomes.",
+  "default_changed": false
+}
