@@ -19,6 +19,7 @@ Every table value is read from the stored outputs of the study and rounded half 
 - [Table S7: detailed results of the K-LOG baseline (including engine times), its deviations from the original method and, as a sensitivity analysis, the results of the earlier per-operation K-LOG adapter and of the You-style classifiers without the P0 feature](Table_S7_K-LOG_baseline.md)
 - [Table S8: detailed results and configuration of the Yin et al. baseline](Table_S8_Yin_baseline.md)
 - [Table S9: runs from an over-granting deployed policy](Table_S9_over-granting_deployed_policy.md)
+- [Table S10: exact comparison of local and global maximal biclique indices](Table_S10_local_global_biclique_indices.md)
 - [Note S1: design locks and deviations of the external baselines](Note_S1_design_locks.md)
 
 ## Full file
