@@ -42,7 +42,7 @@
 </tr>
 <tr>
 <td>Code and data</td>
-<td>Repository Hi3PHan/incremental-abac-qsc, release v1.0.0, archived at Zenodo (DOI to be added)</td>
+<td>Repository Hi3PHan/incremental-abac-qsc, release v1.0.0, archived at Zenodo (<a href="https://doi.org/10.5281/zenodo.25395122">https://doi.org/10.5281/zenodo.25395122</a>)</td>
 </tr>
 </tbody>
 </table>

@@ -101,4 +101,4 @@
 </tbody>
 </table>
 
-Q-search sees only the policy, the catalogue and the promoted demand, never the truth. Atoms are single attribute = value conditions, so a node with ℓ atoms is a rule with ℓ single-valued conditions and one operation, whose WSC is ℓ + 1; hence the beam key equals Q of Eq. (5) (Proposition 1). The budget X counts extensions over all operations and levels; M counts every proposal taken from the pools, including those dropped in lines 19–20.
+Q-search sees only the policy, the catalogue and the promoted demand, never the truth. Atoms are single attribute = value conditions, so a node with ℓ atoms is a rule with ℓ single-valued conditions and one operation, whose WSC is ℓ + 1; hence the beam key equals Q in Eq. (5) of Section 4.4. The budget X counts extensions over all operations and levels; M counts every proposal taken from the pools, including those dropped in lines 19–20.

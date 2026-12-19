@@ -1220,7 +1220,7 @@ Mean over the 12 main seeds of the per-seed difference (strategies averaged with
 </tr>
 <tr>
 <td>QSC − M0, group matrix</td>
-<td align="center">+11.11 [+0.00; +20.83]*</td>
+<td align="center">+11.11 [+0.00; +20.83]</td>
 <td align="center">+4.41 [+0.44; +10.50]*</td>
 <td align="center">−28.94 [−32.22; −25.53]*</td>
 <td align="center">−2.28 [−4.35; −0.19]*</td>

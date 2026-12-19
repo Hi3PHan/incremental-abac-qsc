@@ -1,30 +1,45 @@
 cff-version: 1.2.0
 message: "If you use this software or its data, please cite it as below."
 type: software
-title: "incremental-abac-qsc: code, data and supplementary materials for incremental ABAC policy mining with QSC"
+title: "incremental-abac-qsc: code, data and supplementary materials for Budgeted Incremental Updating of Attribute-Based Access Control Policies from Denied Requests"
 abstract: >-
   Source code, configuration, benchmark policies, request streams and
-  supplementary materials of the paper "Incremental Attribute-Based Access
-  Control Policy Mining from Access Logs via Local Biclique Updates and
-  Multi-Criteria Candidate Triage". The repository is a snapshot of the
-  research code used for the paper (QSC flow, comparator flows S0 and M0,
-  and the K-LOG and You-style baselines).
+  supplementary materials of the paper "Budgeted Incremental Updating of
+  Attribute-Based Access Control Policies from Denied Requests". The
+  repository is a snapshot of the research code used for the paper (QSC
+  flow, comparator flows S0 and M0, and the K-LOG and You-style baselines).
 authors:
   - given-names: Duc-Hieu
     family-names: Nguyen
-  - given-names: Van Hiep
+    email: ndhieu@actvn.edu.vn
+    affiliation: "Department of Information Technology, Academy of Cryptography Techniques, Hanoi, Vietnam"
+  - given-names: Van-Hiep
     family-names: Phan
-  - given-names: Phuong Nhung
+    affiliation: "Department of Information Technology, Academy of Cryptography Techniques, Hanoi, Vietnam"
+  - given-names: Phuong-Nhung
     family-names: Vo
-  - given-names: Van Phuc
+    affiliation: "Department of Information Technology, Academy of Cryptography Techniques, Hanoi, Vietnam"
+  - given-names: Van-Phuc
     family-names: Nguyen
+    affiliation: "Department of Information Technology, Academy of Cryptography Techniques, Hanoi, Vietnam"
+  - given-names: Ba-Sang
+    family-names: Nguyen
+    affiliation: "Department of Information Technology, Academy of Cryptography Techniques, Hanoi, Vietnam"
+  - given-names: Yuichi
+    family-names: Sei
+    email: seiuny@uec.ac.jp
+    affiliation: "Department of Informatics, University of Electro-Communications, Tokyo, Japan"
 version: 1.0.0
+doi: 10.5281/zenodo.25395122
 license: MIT
 repository-code: "https://github.com/Hi3PHan/incremental-abac-qsc"
 keywords:
   - attribute-based access control
   - ABAC
-  - policy mining
-  - incremental mining
-  - biclique
-  - multi-criteria decision making
+  - incremental policy mining
+  - human-in-the-loop
+  - denied requests
+  - demand-guided search
+  - query skipping
+  - maximal biclique
+  - review budget
